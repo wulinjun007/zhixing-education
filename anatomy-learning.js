@@ -25,7 +25,17 @@
       id:'adult-anatomy-internal-female',title:'认识女性常见生殖结构',question:'卵巢、输卵管、子宫、宫颈和阴道分别在哪里？',
       summary:'用示意图和简明介绍认识盆腔中的结构，了解它们各自的作用。',
       illustration:{url:'assets/anatomy/female-reproductive-structure.jpg',alt:'女性内生殖器结构示意图，标注卵巢、输卵管、子宫等部位',author:'Chunjie11',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',changes:'未修改'},
-      extraIllustrations:[{src:'assets/anatomy/female-reproductive-blausen-zh.png',alt:'女性生殖系统位置示意，标注子宫、卵巢、输卵管、宫颈和阴道等结构',caption:'女性生殖系统的另一种视角。图示为简化示意，实际身体结构存在个体差异。',credit:'BruceBlaus 原作，Witcater 简体中文改编；本站未再修改，CC BY-SA 3.0',sourceName:'Wikimedia Commons 图片来源',sourceUrl:'https://commons.wikimedia.org/wiki/File:Blausen_0399_FemaleReproSystem_01_CHS_%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E7%B3%BB%E7%BB%9F_%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87.png',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}],
+      extraIllustrations:[
+        {src:'assets/anatomy/female-reproductive-blausen-zh.png',alt:'女性生殖系统位置示意，标注子宫、卵巢、输卵管、宫颈和阴道等结构',caption:'女性生殖系统的另一种视角。图示为简化示意，实际身体结构存在个体差异。',credit:'BruceBlaus 原作，Witcater 简体中文改编；本站未再修改，CC BY-SA 3.0',sourceName:'Wikimedia Commons 图片来源',sourceUrl:'https://commons.wikimedia.org/wiki/File:Blausen_0399_FemaleReproSystem_01_CHS_%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E7%B3%BB%E7%BB%9F_%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87.png',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
+        {src:'assets/anatomy/female-sagittal-1.jpg',alt:'女性生殖系统侧面剖面示意图（教育用）',caption:'侧面剖面示意：子宫、宫颈、阴道、卵巢、输卵管与膀胱的相对位置。图为简化教育图，存在个体差异。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-sagittal-2.jpg',alt:'女性生殖系统侧面剖面示意图（教育用，另一种标注）',caption:'另一种侧面剖面视角，帮助对照理解内部结构。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-frontal-1.jpg',alt:'女性生殖系统正面示意图（教育用）',caption:'正面视角：卵巢、输卵管、子宫、宫颈与阴道的大致关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-frontal-2.jpg',alt:'女性内生殖器正面示意图（教育用）',caption:'正面简化图，便于快速认识主要结构名称。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-3d-sagittal.jpg',alt:'女性生殖系统3D风格侧面示意图',caption:'3D 感侧面模型，帮助建立空间位置概念。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-3d-frontal.jpg',alt:'女性生殖系统3D风格正面示意图',caption:'3D 感正面模型，对照卵巢与子宫位置。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-sketch.jpg',alt:'女性生殖系统手绘风格示意图',caption:'手绘笔记风格，适合快速理解结构关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-colorful.jpg',alt:'女性生殖系统彩色平面示意图',caption:'彩色平面风格，结构更易区分。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
       sections:[
         {heading:'从外到内认识',body:'外阴指身体外部的相关结构，包括阴唇、阴蒂和阴道口。阴道是通向宫颈的肌性管道；宫颈是子宫的下部。尿道口和阴道口是不同的开口。图示帮助认识位置，但每个人的身体可能有自然差异。'},
         {heading:'卵巢、输卵管和子宫',body:'卵巢参与产生激素，卵细胞在卵巢中发育；排卵时卵细胞可能被输卵管捕获。输卵管是卵细胞运输的通道，受精通常发生在输卵管。子宫是怀孕后胚胎可能着床并继续发育的地方。'},
@@ -36,6 +46,17 @@
       id:'adult-anatomy-internal-male',title:'认识男性常见生殖结构',question:'精子从哪里产生，怎样到达尿道？',
       summary:'结合剖面图认识睾丸、附睾、输精管及相关腺体，并分清精子与精液。',
       illustration:{url:'assets/anatomy/Human_male_reproductive_system_zh.svg',alt:'男性生殖系统中文剖面示意图，标注睾丸、附睾、输精管及尿道等',author:'Wumingbai',sourceUrl:'https://commons.wikimedia.org/wiki/File:Human_male_reproductive_system_zh.svg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',changes:'未修改'},
+      extraIllustrations:[
+        {src:'assets/anatomy/male-sagittal-1.jpg',alt:'男性生殖系统侧面剖面示意图（教育用）',caption:'侧面剖面示意：膀胱、前列腺、精囊、输精管、尿道、阴茎与睾丸的相对位置。图为简化教育图，存在个体差异。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/male-sagittal-2.jpg',alt:'男性生殖系统侧面剖面示意图（教育用，另一种标注）',caption:'另一种侧面视角，帮助对照理解精子输送路径。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/male-frontal-1.jpg',alt:'男性生殖系统正面示意图（教育用）',caption:'正面视角：双侧睾丸、附睾、输精管、前列腺与精囊的大致关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/male-3d-sagittal.jpg',alt:'男性生殖系统3D风格侧面示意图',caption:'3D 感侧面模型，帮助理解精子输送路径。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/male-3d-frontal.jpg',alt:'男性生殖系统3D风格正面示意图',caption:'3D 感正面模型，对照双侧结构。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/male-sketch.jpg',alt:'男性生殖系统手绘风格示意图',caption:'手绘笔记风格，适合快速理解结构关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/male-colorful.jpg',alt:'男性生殖系统彩色平面示意图',caption:'彩色平面风格，结构更易区分。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/intercourse-schematic.jpg',alt:'性交解剖关系简化示意图',caption:'简化示意：阴道性交时阴茎与阴道、宫颈、子宫的大致位置关系。图为教育用抽象示意，非真实比例。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/intercourse-line.jpg',alt:'性交解剖关系线条示意图',caption:'线条示意版本，帮助理解交合时的解剖关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
       sections:[
         {heading:'结构和路径',body:'睾丸产生精子和激素。精子进入附睾后继续成熟并储存，随后可经输精管向前输送；精囊和前列腺等产生的液体参与形成精液，最终经尿道排出。尿道也用于排尿，但两种过程受身体机制调节。'},
         {heading:'精子与精液',body:'精子是生殖细胞；精液是射精时排出的液体，其中可含精子以及多种腺体分泌物。外观、量与生育能力不能凭单次观察判断；有疑问可以咨询正规医疗机构。'},
