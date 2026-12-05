@@ -13,8 +13,16 @@
 .topic-timeline-text { color:#544b50; font-size:15px; line-height:1.7; }
 .topic-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 24px; }
 .topic-figure { margin:0; }
-.topic-figure img { display:block; width:100%; height:auto; border:1px solid #eee6e9; border-radius:4px; background:#f7f3f4; }
+.topic-figure-media { position:relative; overflow:hidden; border-radius:4px; }
+.topic-figure img { display:block; width:100%; height:auto; border:1px solid #eee6e9; border-radius:4px; background:#f7f3f4; cursor:zoom-in; transition:filter .18s ease; }
 .topic-figure img[hidden] { display:none; }
+/* Anatomy photographs stay dark and blurred until the reader chooses to look. */
+.topic-figure-masked .topic-figure-media img { cursor:pointer; filter:blur(22px) brightness(.45); transform:scale(1.06); }
+.topic-figure-masked:hover .topic-figure-media img { filter:blur(21px) brightness(.52); }
+.topic-figure-veil { position:absolute; inset:0; display:grid; place-content:center; gap:3px; text-align:center; background:rgba(16,11,15,.36); color:#fff; pointer-events:none; }
+.topic-figure-veil-title { font-size:13px; letter-spacing:.1em; }
+.topic-figure-veil-hint { font-size:12px; opacity:.82; }
+.topic-figure-hintline { display:block; margin-top:5px; color:#8f4963; font-size:12px; }
 .topic-figure-caption { display:block; margin-top:10px; color:#3f383c; font-size:14px; line-height:1.8; }
 .topic-figure-credit { display:block; margin-top:5px; color:#857b80; font-size:12px; line-height:1.7; }
 .topic-figure-credit a { color:#8d4766; text-decoration:underline; text-underline-offset:3px; }

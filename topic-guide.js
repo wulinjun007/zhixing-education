@@ -10,6 +10,7 @@
       intro: '生殖系统是与生殖相关的器官的统称。大部分生殖器官位于体内，外生殖器位于体外；它们负责产生生殖细胞与性激素，女性还负责孕育胎儿。下列图解标注常见的结构，实际外观存在很大的个体差异。',
       figures: [
         {
+          sensitive: true,
           src: 'assets/anatomy/vulva-anatomy-labeled.jpg',
           alt: '外阴各部位的中文标注图：阴蒂包皮、阴蒂、大阴唇、小阴唇、尿道口、阴道口、会阴与肛门',
           caption: '外阴的外部结构。大阴唇与小阴唇位于两侧，保护阴蒂、尿道口和阴道口；尿道口与阴道口是两个分开的开口，肛门位于会阴之后。',
@@ -37,6 +38,7 @@
           licenseUrl: cc + 'by-sa/4.0/'
         },
         {
+          sensitive: true,
           src: 'assets/anatomy/vulva-variation.jpg',
           alt: '六种不同外形的女阴照片拼图，阴唇大小、形状、颜色与阴毛多少各不相同',
           caption: '外阴外观的个体差异。阴唇的大小、长短、颜色、是否突出于大阴唇之外，以及阴毛的多少和分布，都属于正常范围，并不存在“标准”外观。',
@@ -46,6 +48,7 @@
           licenseUrl: cc + 'by-sa/4.0/'
         },
         {
+          sensitive: true,
           src: 'assets/anatomy/breast-anatomy.jpg',
           alt: '乳房外部的标注图：乳房、乳晕与乳头',
           caption: '乳房、乳晕与乳头。乳房在生物学上不属于生殖系统，但与哺乳和性发育密切相关；乳房的大小和形状不影响哺乳能力，两侧轻微不对称也很常见。',
@@ -55,6 +58,7 @@
           licenseUrl: 'https://www.gnu.org/copyleft/fdl.html'
         },
         {
+          sensitive: true,
           src: 'assets/anatomy/hymen-shapes.jpg',
           alt: '四种处女膜形态的医学图示：环形、新月形、中隔分离形与不规则形',
           caption: '处女膜的可能形态。处女膜是阴道口周围的一圈黏膜皱襞，中间有孔，形状因人而异。运动、使用卫生棉条、自慰或性行为都可能使它变化，也可能完全没有变化，因此不能用来判断是否有过性行为。',
@@ -149,6 +153,44 @@
         }
       ],
       note: '本页为科普整理，不能代替诊疗。周期、经量或疼痛出现明显变化时，请咨询医生。'
+    },
+
+    intimacy: {
+      intro: '性行为是人们表达亲密、获得性愉悦的方式，也可能带来怀孕与感染的风险。比“应该怎样”更重要的，是了解身体、确认双方都愿意、并且做好防护。',
+      sections: [
+        ['性行为包括哪些', '性交通常指以性器官接触为主的行为：阴茎与阴道、口交、肛交、手指或物品插入等，此外还有相互抚摸、身体摩擦等方式。不同方式的怀孕与感染风险不同：阴道交与肛交的黏膜更容易破损，口交也可能传播部分感染。人类发生性行为不只为了生育，也为了亲密和愉悦。'],
+        ['自慰是正常行为', '自慰是刺激自己的身体获得快感或高潮，医学上属于正常行为。研究估计，约 97% 的男性和 80% 的女性一生中有过自慰。频率没有标准，只要不影响日常生活、不造成疼痛或伤害，就不必担心；摩擦较多时可以使用润滑液。诸如“自慰伤身”的说法，并没有可靠证据支持。'],
+        ['性同意是前提', '同意必须是自愿、明确，并且可以随时收回的。沉默、没有反抗、以前答应过，都不等于同意；喝醉、睡着或被威胁时，也无法给出有效同意。任何一方都可以在任何时候说停，说停不需要理由，每次接触都需要重新确认。在中国大陆，与不满 14 周岁的人发生性行为，无论对方是否“同意”，都构成犯罪。'],
+        ['风险与防护', '主要风险是意外怀孕、性传播感染和身体损伤。预射精液也可能含有精子，“体外射精”和“安全期”都不是可靠的方法。全程正确使用安全套，可以同时降低怀孕和多数性传播感染的风险；口交可以使用口交膜。HPV 与乙肝疫苗、定期检测能进一步降低风险。需要知道的是，任何防护都不能做到 100%。'],
+        ['疼痛、出血与“第一次”', '“第一次一定会出血、一定会很痛”是误解。处女膜的形态因人而异，剧烈运动、使用卫生棉条、自慰或性行为都可能使它变化，因此是否出血说明不了什么。紧张、润滑不足、节奏太快都可能造成疼痛，放慢速度、充分沟通、使用润滑液会有帮助。持续疼痛、出血较多或性交后疼痛，应当就医。'],
+        ['怀孕与分娩（概述）', '射精后，精子经宫颈进入子宫和输卵管，与卵子结合形成受精卵，在子宫内膜着床，妊娠约 40 周。分娩时子宫收缩、宫颈扩张，胎儿经产道出生；部分情况需要剖宫产。是否生育、何时生育由个人决定，避孕与备孕都可以咨询医生或药师。'],
+        ['遇到不舒服或伤害时', '非自愿的性接触、被胁迫、被偷拍或传播私密影像，都不是你的错。可以先到安全的地方，联系可信赖的成年人，必要时报警（110）或就医。紧急避孕和 HIV 暴露后预防（PEP）都有时间窗口，越早越有效。']
+      ],
+      figures: [
+        {
+          sensitive: true,
+          maskLabel: '含裸体艺术图像',
+          src: 'assets/anatomy/klimt-seated-woman.jpg',
+          alt: '奥地利画家 Gustav Klimt 的素描：一位坐着的女性',
+          caption: '艺术中的身体：Gustav Klimt 的素描（公有领域）。艺术作品里的裸体与性，和医学图示的表达目的不同，可以放在一起理解。',
+          credit: 'Gustav Klimt；图片经 KnowSex 引用',
+          sourceUrl: knowsex + 'sexual-activity/',
+          license: '公有领域',
+          licenseUrl: 'https://knowsex.net/general/copyright/'
+        },
+        {
+          sensitive: true,
+          maskLabel: '含人体照片',
+          src: 'assets/anatomy/pregnancy-26-weeks.jpg',
+          alt: '怀孕约 26 周的女性侧身照片，腹部明显隆起',
+          caption: '怀孕约 26 周时的腹部形态。孕期身体变化因人而异，产检与体重管理应听从医生建议。',
+          credit: 'Tom Adriaenssen',
+          sourceUrl: commons + 'Pregnancy_26_weeks.jpg',
+          license: 'CC BY 3.0',
+          licenseUrl: cc + 'by/3.0/'
+        }
+      ],
+      note: '本页为科普整理，未经独立医学审核，不能代替医生建议。涉及身体不适、避孕选择或感染风险时，请咨询专业人员。'
     }
   };
 
@@ -168,14 +210,34 @@
 
   function figure(entry) {
     const box = make('figure', 'topic-figure');
+    const media = make('div', 'topic-figure-media');
     const image = make('img');
     image.src = entry.src;
     image.alt = entry.alt;
     image.loading = 'lazy';
     image.decoding = 'async';
     image.addEventListener('error', () => { image.hidden = true; }, { once: true });
+    media.append(image);
+    // Anatomy photographs stay behind a dark blur until the reader chooses to look.
+    if (entry.sensitive) {
+      box.classList.add('topic-figure-masked');
+      const veil = make('span', 'topic-figure-veil');
+      veil.append(make('span', 'topic-figure-veil-title', entry.maskLabel || '含解剖照片'), make('span', 'topic-figure-veil-hint', '点击查看'));
+      media.append(veil);
+      // The first click or key press lifts the cover in place; the next one opens the zoom view.
+      const reveal = event => {
+        if (!box.classList.contains('topic-figure-masked')) return;
+        if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        event.stopPropagation();
+        box.classList.remove('topic-figure-masked');
+      };
+      box.addEventListener('click', reveal, true);
+      box.addEventListener('keydown', reveal, true);
+    }
     const caption = make('figcaption');
     caption.append(make('span', 'topic-figure-caption', entry.caption));
+    if (entry.sensitive) caption.append(make('span', 'topic-figure-hintline', '图片默认模糊显示，点击可查看。'));
     if (entry.credit) {
       const credit = make('span', 'topic-figure-credit', `${entry.credit} · `);
       if (entry.sourceUrl) credit.append(link('原图', entry.sourceUrl));
@@ -185,7 +247,7 @@
       }
       caption.append(credit);
     }
-    box.append(image, caption);
+    box.append(media, caption);
     return box;
   }
 
