@@ -35,6 +35,20 @@
     { type: '视频', id: 'video-consent', title: '认识性同意', summary: 'AMAZE 中文动画，认识同意和相互尊重。', audiences: ['teen12','teen15','educator'], topic: 'relationships', keywords: '同意 关系 拒绝 沟通 边界', reviewStatus: '视频候选，未完整审看，适龄及授权待核', destination: '#media' },
     { type: '视频', id: 'video-online-safety', title: '安全上网', summary: 'AMAZE 中文动画，了解网络安全。', audiences: ['teen12','teen15','educator'], topic: 'safety', keywords: '网络安全 上网 互联网 隐私', reviewStatus: '视频候选，未完整审看，适龄及授权待核', destination: '#media' }
   ];
+  // The platform supplies a contact sheet for each episode. Show one genuine
+  // frame; use the series cover if its preview cannot be reached.
+  const seriesCover = 'https://i0.hdslb.com/bfs/archive/beec61a2c53dec09b8d47101e4ec56935d3ab4df.png';
+  const episodePreviews = {
+    'video-wet-dream':['https://bimp.hdslb.com/videoshotpvhdboss/345152785_71f0cb-0001.jpg',3],
+    'video-period-products':['https://bimp.hdslb.com/videoshotpvhdboss/345152788_29ed0b-0001.jpg',3],
+    'video-consent':['https://bimp.hdslb.com/videoshotpvhdboss/345153368_4b735b-0001.jpg',4],
+    'video-online-safety':['https://bimp.hdslb.com/videoshotpvhdboss/345155279_f9a28b-0001.jpg',5]
+  };
+  media.filter(entry => entry.type === '视频').forEach(entry => {
+    const preview = episodePreviews[entry.id];
+    entry.thumbnail = preview[0];
+    entry.spriteColumn = preview[1];
+  });
   // Use existing media cards as anchors without starting their players.
   if (typeof document.querySelector === 'function') {
     const targets = [
@@ -87,13 +101,24 @@
       cover.append(placeholder);
       if (typeof entry.thumbnail === 'string' && entry.thumbnail) {
         const img = el('img', 'unified-video-image');
-        img.alt = `${entry.title}的视频首帧`;
+        img.alt = entry.spriteColumn !== undefined ? `${entry.title}的视频画面` : `${entry.title}的视频封面`;
         img.loading = 'lazy';
         img.referrerPolicy = 'no-referrer';
+        const label = entry.spriteColumn !== undefined ? el('span', 'unified-video-series', '视频画面') : null;
+        if (label) {
+          img.classList.add('unified-video-sprite');
+          img.style.left = `-${entry.spriteColumn * 100}%`;
+        }
         img.addEventListener('load', () => { placeholder.hidden = true; });
-        img.addEventListener('error', () => { img.hidden = true; placeholder.hidden = false; });
+        img.addEventListener('error', () => {
+          if (label && !img.dataset.fallback) {
+            img.dataset.fallback = 'true'; img.classList.remove('unified-video-sprite'); img.style.left = '';
+            img.alt = 'AMAZE 中文动画系列封面'; label.textContent = '系列封面'; img.src = seriesCover;
+          } else { img.hidden = true; placeholder.hidden = false; if (label) label.hidden = true; }
+        });
         img.src = entry.thumbnail;
         cover.prepend(img);
+        if (label) cover.append(label);
       }
       card.append(cover);
     }

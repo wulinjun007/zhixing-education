@@ -1,4 +1,4 @@
-/* Video thumbnails use the source platform's own first frame and preserve its aspect ratio. */
+/* Video thumbnails use the source platform's published cover and preserve its aspect ratio. */
 .source-video-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:24px}
 .source-video-card {min-width:0;color:inherit}
 .source-video-details {margin:0}
@@ -7,7 +7,7 @@
 .source-video-summary:focus-visible {outline:3px solid #b0627c;outline-offset:4px}
 .source-video-preview {display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#ece7e4}
 .source-video-poster {display:block;width:100%;height:100%;object-fit:cover}
-.source-video-play {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;padding-left:3px;border-radius:50%;color:white;background:#292626c9;font-size:16px}
+.source-video-play {position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:38px;height:38px;padding-left:3px;border-radius:50%;color:white;background:#292626c9;font-size:14px}
 .poster-unavailable::before {content:'视频封面暂不可用';position:absolute;left:12px;top:12px;color:#514c49;font-size:13px}
 .source-video-heading {display:block;padding:13px 0 0}
 .source-video-title {display:block;font-size:16px;font-weight:700;line-height:1.5}

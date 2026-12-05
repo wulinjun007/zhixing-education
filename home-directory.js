@@ -94,9 +94,9 @@
       const item=lessons.find(x=>x.id===id); return item && {href:`#lesson-${encodeURIComponent(item.id)}`,image,meta:item.duration||'课程',title:item.title,summary:item.summary||''};
     }).filter(Boolean);
     const videos=[
-      {href:'#video-BV11w41127ir',image:'https://i2.hdslb.com/bfs/storyff/n230922a23byizj947s31i1twmb1xo2h_firsti.jpg',meta:'你我伙伴 · 科普视频',title:'月经的应对',summary:'了解月经期间可以如何照顾自己。'},
-      {href:'#video-BV1eN411J7Q9',image:'https://i2.hdslb.com/bfs/storyff/n230922a21uke7ez4g43hb36quchky5x_firsti.jpg',meta:'你我伙伴 · 科普视频',title:'怎么选择适合自己的避孕方法',summary:'认识不同的避孕选择。'},
-      {href:'#video-BV1p8411c75r',image:'https://i0.hdslb.com/bfs/storyff/n230306a23sw8r43709ckh3w28cc2fsz_firsti.jpg',meta:'女童保护 · 科普视频',title:'认识身体和隐私部位',summary:'和孩子一起认识身体与隐私。'}
+      {href:'#video-BV11w41127ir',image:window.ZHIXING_VIDEO_COVERS?.BV11w41127ir || '',meta:'你我伙伴 · 科普视频',title:'月经的应对',summary:'了解月经期间可以如何照顾自己。'},
+      {href:'#video-BV1eN411J7Q9',image:window.ZHIXING_VIDEO_COVERS?.BV1eN411J7Q9 || '',meta:'你我伙伴 · 科普视频',title:'怎么选择适合自己的避孕方法',summary:'认识不同的避孕选择。'},
+      {href:'#video-BV1p8411c75r',image:window.ZHIXING_VIDEO_COVERS?.BV1p8411c75r || '',meta:'女童保护 · 科普视频',title:'认识身体和隐私部位',summary:'和孩子一起认识身体与隐私。'}
     ];
     const selectedArticles=[['adult-anatomy-internal-female','assets/anatomy/female-reproductive-blausen-zh.png'],['adult-anatomy-internal-male','assets/anatomy/Human_male_reproductive_system_zh.svg'],['guide-period-pain-heavy',assets.period]].map(([id,image])=>{
       const item=articles.find(x=>x.id===id); return item && {href:`#read/${encodeURIComponent(item.id)}`,image,meta:en?'Article':'科普文章',title:item.title,summary:item.summary||item.question||''};
