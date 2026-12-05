@@ -194,24 +194,38 @@
       refs.resources.append(card);
     });
   }
-  function showArticle(article) {
+  function showArticle(originalArticle, preservePosition = false) {
+    // Access checks always use the original record in route(); translations are display-only copies.
+    const wantsEnglish = window.ZHIXING_I18N?.getLocale?.() === 'en';
+    const translated = wantsEnglish ? window.ANATOMY_EN?.[originalArticle.id] : null;
+    const isEnglish = Boolean(translated);
+    const article = translated ? {
+      ...originalArticle, ...translated,
+      illustration: originalArticle.illustration,
+      sources: (originalArticle.sources || []).map(source => ({...source, name: translated.sourceNames?.[source.url] || source.name}))
+    } : originalArticle;
     refs.home.hidden = true;
     refs.article.hidden = false;
     refs.article.replaceChildren();
     const container = node('article', 'article-detail');
-    const back = node('a', 'article-return', '← 返回知识库');
+    container.lang = isEnglish ? 'en' : 'zh-Hans';
+    const back = node('a', 'article-return', isEnglish ? '← Back to the library' : '← 返回知识库');
     back.href = '#library';
-    const meta = node('p', 'article-meta', [labelFor(data.topics || [], article.topic), article.readingTime].filter(Boolean).join(' · '));
+    const meta = node('p', 'article-meta', [isEnglish && article.topic === 'body' ? 'Body' : labelFor(data.topics || [], article.topic), article.readingTime].filter(Boolean).join(' · '));
     const h1 = node('h1', 'article-title', article.title);
     h1.tabIndex = -1;
     const lead = node('p', 'article-intro', article.summary || article.question || '');
     const notice = node('p', 'article-review', article.reviewStatus || '尚未经过独立专业审核');
     container.append(back, meta, h1, lead);
-    if (article.question) container.append(node('p', 'article-question', `你可能想问：${article.question}`));
+    if (wantsEnglish && !translated) {
+      const missing = node('p', 'article-review', 'English translation is not available for this article; the Chinese original is shown.');
+      missing.lang = 'en'; container.insertBefore(missing, h1);
+    }
+    if (article.question) container.append(node('p', 'article-question', `${isEnglish ? 'You may be wondering: ' : '你可能想问：'}${article.question}`));
     if (article.ageNote) container.append(node('p', 'article-age', article.ageNote));
     const reviewer = typeof article.reviewer === 'string' && article.reviewer.trim() ? article.reviewer : '暂无，待审核';
     const updated = typeof article.updatedAt === 'string' && article.updatedAt.trim() ? article.updatedAt : '未记录';
-    container.append(notice, node('p', 'article-reviewer', `独立专业审核者：${reviewer}`), node('p', 'article-updated', `内容更新时间：${updated}`));
+    container.append(notice, node('p', 'article-reviewer', `${isEnglish ? 'Independent reviewer: ' : '独立专业审核者：'}${reviewer}`), node('p', 'article-updated', `${isEnglish ? 'Last updated: ' : '内容更新时间：'}${updated}`));
     // Illustrations are explicitly limited to the adult learning stage.
     if (window.AGE_STAGE?.get() === 'adult' && article.illustration) {
       const media = article.illustration;
@@ -222,7 +236,7 @@
       img.loading = 'lazy';
       img.addEventListener('error', () => {
         img.hidden = true;
-        const fallback = node('p', 'article-image-error', '图片暂时无法加载，请通过下方来源链接查看原图。');
+        const fallback = node('p', 'article-image-error', isEnglish ? 'Image unavailable. Use the original image link below.' : '图片暂时无法加载，请通过下方来源链接查看原图。');
         figure.insertBefore(fallback, figure.firstChild);
       }, { once: true });
       const caption = node('figcaption');
@@ -231,6 +245,7 @@
       caption.append(document.createTextNode(' · '));
       caption.append(externalLink(media.license, media.licenseUrl, 'source-link'));
       figure.append(img, caption);
+      window.renderAnatomyLegend?.(figure, article);
       container.append(figure);
     }
     (article.sections || []).forEach(section => {
@@ -239,7 +254,7 @@
       container.append(block);
     });
     const sources = node('section', 'article-sources');
-    sources.append(node('h2', '', '参考资料'));
+    sources.append(node('h2', '', isEnglish ? 'References' : '参考资料'));
     if ((article.sources || []).length) {
       const list = node('ul');
       article.sources.forEach(source => {
@@ -248,11 +263,10 @@
         list.append(item);
       });
       sources.append(list);
-    } else sources.append(node('p', '', '本篇来源待补充。'));
-    container.append(sources, node('p', 'article-review-footer', '本内容为科普资料，未经独立医学、儿童保护与法律审签，不代替专业建议。'));
+    } else sources.append(node('p', '', isEnglish ? 'References have not yet been added.' : '本篇来源待补充。'));
+    container.append(sources, node('p', 'article-review-footer', isEnglish ? 'Educational information; not independently reviewed for medical, child protection or legal accuracy. It does not replace professional advice.' : '本内容为科普资料，未经独立医学、儿童保护与法律审签，不代替专业建议。'));
     refs.article.append(container);
-    window.scrollTo(0, 0);
-    h1.focus({ preventScroll: true });
+    if (!preservePosition) { window.scrollTo(0, 0); h1.focus({ preventScroll: true }); }
   }
   function navigateHomeTo(id) {
     const hash = `#${id}`;
@@ -303,6 +317,13 @@
       }
     }
   }
+  window.addEventListener('zhixing:localechange', () => {
+    if (!location.hash.startsWith('#read/')) return;
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(6)); } catch (_) { return; }
+    const original = data.articles.find(item => item.id === id);
+    if (original && window.AGE_STAGE?.allowsArticle(original)) showArticle(original, true);
+  });
   function resetArticles() { articleLimit = batchSize; renderArticles(); }
   function resetResources() { resourceLimit = batchSize; renderResources(); }
   // A local search: no query is sent to a service or placed in the URL.

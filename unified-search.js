@@ -78,9 +78,13 @@
   }
   function card(entry) {
     const card = el('article','unified-card');
-    const meta = el('p','unified-meta', `${entry.type} · ${topicLabels.get(entry.topic) || '学习内容'}`);
+    card.lang = 'zh-Hans';
+    const english = window.ZHIXING_I18N?.getLocale?.() === 'en' && entry.type === '文章' ? window.ANATOMY_EN?.[entry.id] : null;
+    const meta = el('p','unified-meta', english ? 'Article · Body' : `${entry.type} · ${topicLabels.get(entry.topic) || '学习内容'}`);
     const title = el('h3','unified-title');
-    const link = el('a','unified-link',entry.title);
+    const link = el('a','unified-link',english?.title || entry.title);
+    if (english) { meta.lang = 'en'; title.lang = 'en'; }
+
     link.href = entry.destination;
     if (entry.type === '课程') link.addEventListener('click', () => {
       // Reset only the course filters so that the target is present; the search filter is preserved.
@@ -97,7 +101,10 @@
     title.append(link);
     const audience = entry.audiences.map(id => audienceLabels.get(id) || id).join('、');
     const hint = entry.type === '课程' ? '打开这节课程。' : (entry.type === '知识要点' || entry.type === '视频' ? '前往图文与视频区查看。' : '');
-    card.append(meta,title,el('p','unified-summary',entry.summary),el('p','unified-audience',`适用读者：${audience || '待核'}`),el('p','unified-status',entry.reviewStatus));
+    const summary = el('p','unified-summary',english?.summary || entry.summary);
+    const status = el('p','unified-status',english?.reviewStatus || entry.reviewStatus);
+    if (english) { summary.lang = 'en'; status.lang = 'en'; }
+    card.append(meta,title,summary,el('p','unified-audience',`适用读者：${audience || '待核'}`),status);
     if (hint) card.append(el('p','unified-hint',hint));
     return card;
   }
@@ -115,7 +122,10 @@
       if (entry.type === '知识要点' && !stage.allowsPoint(entry.id)) return false;
       if (entry.type === '视频' && !stage.allowsVideo()) return false;
       if (audience && !entry.audiences.includes(audience)) return false;
-      const corpus = [entry.title,entry.summary,entry.keywords,topicLabels.get(entry.topic) || '',entry.type].join(' ').toLocaleLowerCase();
+      // Index translated anatomy text alongside the original in both interface languages.
+      const translation = entry.type === '文章' ? window.ANATOMY_EN?.[entry.id] : null;
+      const translatedText = translation ? [translation.title,translation.summary,translation.question,...arr(translation.sections).map(section => `${section.heading || ''} ${section.body || ''}`)].join(' ') : '';
+      const corpus = [entry.title,entry.summary,entry.keywords,translatedText,topicLabels.get(entry.topic) || '',entry.type].join(' ').toLocaleLowerCase();
       return !query || terms.some(term => corpus.includes(term));
     });
     refs.results.replaceChildren(...found.slice(0,limit).map(card));
@@ -136,5 +146,6 @@
   refs.query.addEventListener('input', () => { limit = batchSize; render(); });
   refs.audience.addEventListener('change', () => { limit = batchSize; render(); });
   refs.more.addEventListener('click', () => { limit += batchSize; render(); });
+  window.addEventListener('zhixing:localechange', () => render());
   render();
 })();

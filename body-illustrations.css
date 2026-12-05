@@ -5,3 +5,10 @@
 .article-illustration a { color: #7a1644; text-decoration: underline; }
 .article-illustration .article-image-error { color: #302b31; }
 @media (max-width: 700px) { .article-illustration { margin: 24px 0; padding: 14px; } }
+
+.body-legend-control { display:flex; gap:12px; align-items:center; font-weight:600; }
+.body-legend-control select { max-width:100%; padding:6px 10px; border:1px solid #aaa; border-radius:6px; background:#fff; color:#252129; }
+.body-legend-content p { margin:12px 0; }
+.body-legend-terms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 16px; margin:12px 0; }
+.body-legend-terms dt { font-weight:600; }
+.body-legend-terms dd { margin:0; }
