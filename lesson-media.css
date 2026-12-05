@@ -1,0 +1,27 @@
+/* 教学卡片的真实素材及自绘情境漫画。 */
+.teaching-card { min-width: 0; overflow: clip; }
+.teaching-summary { min-width: 0; overflow-wrap: anywhere; }
+.teaching-summary-text { display: block; }
+.teaching-summary .teaching-meta, .teaching-description { margin-left: 0; }
+.teaching-summary.has-media { display: grid; grid-template-columns: minmax(0,1fr) 150px; gap: 6px 20px; align-items: start; }
+.teaching-summary.has-media .teaching-summary-text, .teaching-summary.has-media .teaching-meta { grid-column: 1; }
+.lesson-media-preview { grid-column: 2; grid-row: 1 / span 2; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 9px; background: #303036; }
+.lesson-media-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lesson-media-preview img[hidden] { display: none; }
+.lesson-media-preview.media-unavailable { display: grid; place-items: center; padding: 8px; color: #d2ced5; text-align: center; font-size: 12px; }
+.lesson-media-credit { padding-bottom: 12px; color: #c8c3cb; font-size: 12px; line-height: 1.6; }
+.lesson-media-credit a { color: #ff9bc1; text-decoration: underline; text-underline-offset: 3px; }
+@media(max-width:600px) { .teaching-summary.has-media { grid-template-columns: minmax(0,1fr) 92px; gap: 6px 12px; } }
+.teaching-summary { display: block; }
+.teaching-summary::-webkit-details-marker { display: none; }
+.teaching-summary::after { content: '展开课程 +'; display: block; margin-top: 10px; color: #ff9bc1; font-size: 12px; font-weight: 700; }
+.teaching-card[open] > .teaching-summary::after { content: '收起课程 −'; }
+.teaching-summary.has-media { display: grid; }
+.teaching-summary.has-media::after { grid-column: 1; }
+
+.lesson-media-comic { background-repeat: no-repeat; background-size: 400% 200%; }
+
+.topic-media-preview { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: 8px; border-radius: 9px; background-color: #303036; }
+.topic-media-preview.media-unavailable { display: grid; place-items: center; padding: 8px; color: #d2ced5; font-size: 12px; text-align: center; }
+/* 漫画源图每格为正方形，避免拉伸人物比例。 */
+.lesson-media-comic { aspect-ratio: 1 / 1; }

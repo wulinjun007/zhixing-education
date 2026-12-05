@@ -10,10 +10,17 @@
     sidebar.dataset.expanded = String(expanded);
     toggle.setAttribute('aria-expanded', String(expanded));
   };
-  if (label && select.value) label.textContent = `阶段 · ${select.selectedOptions[0].textContent}`;
+  const shortLabels = {preschool:'学前', primary:'小学', middle:'初中', high:'高中', adult:'成人', educator:'教育者'};
+  const updateLabel = () => {
+    const short = shortLabels[select.value];
+    const full = select.selectedOptions[0]?.textContent || '尚未选择';
+    if (label) label.textContent = short ? `阶段 · ${short}` : '选择阶段';
+    toggle.setAttribute('aria-label', `学习阶段：${full}。点击切换学习阶段`);
+  };
+  updateLabel();
   toggle.addEventListener('click', () => setExpanded(toggle.getAttribute('aria-expanded') !== 'true'));
   select.addEventListener('change', () => {
-    if (label) label.textContent = select.value ? `阶段 · ${select.selectedOptions[0].textContent}` : '选择学习阶段';
+    updateLabel();
     setExpanded(false);
   });
   sidebar.addEventListener('keydown', event => {

@@ -61,3 +61,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .help-copy-status:empty { display: none; }
 /* 求助卡片的分类标签也需要在深色背景上清晰可见。 */
 .urgent-grid span { color: #f3bba3; font-size: 13px; }
+/* 修正深色卡片上旧浅色主题遗留的低对比链接。 */
+.knowledge-diagrams a, .photo-credits-footer a { color: #ff9bc1; }
+.photo-credits-footer { color: #c7c2ca; border-color: #39393d; }
+.knowledge-diagrams figcaption { color: #d2ced5; }
+.support-quote > span { color: #d2ced5; }
