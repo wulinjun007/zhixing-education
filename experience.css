@@ -1,0 +1,183 @@
+/* Coze 风格：极浅背景、近黑文字、大圆角、高留白、干净卡片 */
+:root {
+  --coze-bg: #fafafa;
+  --coze-ink: #09090b;
+  --coze-muted: #71717a;
+  --coze-line: #e4e4e7;
+  --coze-card: #ffffff;
+  --coze-radius: 16px;
+  --coze-radius-sm: 12px;
+  --coze-pill: 999px;
+}
+
+body {
+  background: var(--coze-bg) !important;
+  color: var(--coze-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+/* 头部更干净 */
+.av-header.top-tabs-header {
+  background: rgba(250,250,250,.92);
+  border-bottom: 1px solid var(--coze-line);
+  backdrop-filter: blur(12px);
+}
+.top-tabs a {
+  border-radius: var(--coze-pill);
+  padding: 8px 14px;
+  font-weight: 500;
+}
+.top-tabs a[aria-current="page"] {
+  background: #f4f4f5;
+  color: var(--coze-ink);
+  border-bottom-color: transparent;
+  font-weight: 600;
+}
+.top-tabs-help {
+  border-radius: var(--coze-pill);
+  background: #18181b;
+  color: #fff;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+
+/* 首页整体更松 */
+.home-directory {
+  background: transparent;
+  padding: 56px 24px 64px;
+}
+.directory-intro h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--coze-ink);
+}
+.directory-intro > p {
+  font-size: 17px;
+  color: var(--coze-muted);
+  max-width: 560px;
+}
+.directory-stage {
+  background: #f4f4f5;
+  color: #3f3f46;
+  border-radius: var(--coze-pill);
+  padding: 6px 14px;
+  font-size: 13px;
+}
+.directory-stage::before { background: #a1a1aa; }
+
+/* 男女入口卡片：Coze 式干净白卡 */
+.gender-paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0 40px;
+}
+.gender-path {
+  background: var(--coze-card);
+  border: 1px solid var(--coze-line);
+  border-radius: var(--coze-radius);
+  padding: 28px 24px;
+  min-height: 140px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.gender-path:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  border-color: #d4d4d8;
+  transform: none;
+}
+.gender-path strong {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.gender-path span {
+  color: var(--coze-muted);
+  font-size: 14.5px;
+  margin-top: 8px;
+}
+.gender-path-girl { background: #fff; }
+.gender-path-girl strong { color: #18181b; }
+.gender-path-boy { background: #fff; }
+.gender-path-boy strong { color: #18181b; }
+
+/* 精选区块标题与卡片 */
+.home-featured-learning { gap: 48px; }
+.learning-group-heading h2 {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--coze-ink);
+}
+.learning-group-heading a {
+  color: #52525b;
+  font-size: 14px;
+}
+.learning-card {
+  background: var(--coze-card);
+  border: 1px solid var(--coze-line);
+  border-radius: var(--coze-radius-sm);
+  box-shadow: none;
+}
+.learning-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,.05);
+  border-color: #d4d4d8;
+}
+.learning-card strong { font-size: 15.5px; font-weight: 600; }
+
+/* 主题胶囊 */
+.directory-topic-link {
+  background: #f4f4f5;
+  color: #3f3f46;
+  border-radius: var(--coze-pill);
+  padding: 8px 16px;
+  font-size: 13.5px;
+  border: 1px solid transparent;
+}
+.directory-topic-link:hover {
+  background: #e4e4e7;
+  color: var(--coze-ink);
+}
+
+/* 列表卡片统一干净 */
+.article-card,
+.unified-card,
+.knowledge-result,
+.teaching-summary,
+.media-card,
+.resource-card {
+  background: var(--coze-card);
+  border: 1px solid var(--coze-line);
+  border-radius: var(--coze-radius-sm);
+  padding: 20px;
+  box-shadow: none;
+}
+.article-card:hover,
+.unified-card:hover,
+.knowledge-result:hover,
+.teaching-summary:hover,
+.media-card:hover,
+.resource-card:hover {
+  border-color: #d4d4d8;
+  box-shadow: 0 4px 16px rgba(0,0,0,.04);
+}
+
+/* 阅读页更干净 */
+.article-view {
+  background: transparent;
+  color: var(--coze-ink);
+  max-width: 720px;
+}
+.article-view h1 { font-weight: 700; letter-spacing: -0.03em; }
+.article-view .article-section p {
+  font-size: 16.5px;
+  line-height: 1.85;
+  color: #3f3f46;
+}
+
+/* 移动端 */
+@media (max-width: 680px) {
+  .gender-paths { grid-template-columns: 1fr; }
+  .home-directory { padding: 40px 16px 48px; }
+}

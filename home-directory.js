@@ -81,15 +81,34 @@
   function render() {
     const en=window.ZHIXING_I18N?.getLocale?.()==='en';
     document.getElementById('directory-title').textContent=en?'Learn about bodies and relationships':'从认识自己开始';
-    document.getElementById('directory-description').textContent=en?'Choose a lesson, watch a video, or explore a question.':'选一节课、看一个视频，或者从你关心的问题开始。';
+    document.getElementById('directory-description').textContent=en?'Choose a path below. Girl and boy topics are separated so content stays clear.':'先选路径。女孩和男孩相关内容已分开，方便对照护者和学习者查找。';
     document.querySelector('.directory-kicker').hidden=true;
-    stageStatus.hidden=true;
+    const stage = window.AGE_STAGE?.get?.() || '';
+    const stageLabels = {preschool:'学前照护',primary:'小学',middle:'初中',high:'高中',adult:'成人',educator:'教育者'};
+    stageStatus.hidden = false;
+    stageStatus.textContent = en
+      ? `Current stage: ${stage || 'not selected'}`
+      : `当前学习阶段：${stageLabels[stage] || stage || '未选择'}`;
     document.getElementById('directory-credit-text').textContent=en?'Image credits · ':'图片来源 · ';
     document.getElementById('directory-credit-link').textContent=en?'Sources and licenses':'查看作者与许可';
     list.setAttribute('aria-label',en?'Explore topics':'按主题浏览');
     featured.replaceChildren();
+
+    // 清晰的男女分栏入口
+    const paths = document.createElement('div');
+    paths.className = 'gender-paths';
+    const girlPath = document.createElement('a');
+    girlPath.className = 'gender-path gender-path-girl';
+    girlPath.href = '#topic/body';
+    girlPath.innerHTML = `<strong>${en?'Girl topics':'女孩相关'}</strong><span>${en?'Body, periods, and development':'身体结构、月经与发育'}</span>`;
+    const boyPath = document.createElement('a');
+    boyPath.className = 'gender-path gender-path-boy';
+    boyPath.href = '#topic/body';
+    boyPath.innerHTML = `<strong>${en?'Boy topics':'男孩相关'}</strong><span>${en?'Body, development, and care':'身体结构、发育与护理'}</span>`;
+    paths.append(girlPath, boyPath);
+    featured.append(paths);
+
     const lessons=window.TEACHING_LESSONS||[];
-    const articles=window.CONTENT_DATA?.articles||[];
     const selectedLessons=[['adult-first-intimacy',assets.friends],['consent-dialogue',assets.family],['care-respect',assets.mother]].map(([id,image])=>{
       const item=lessons.find(x=>x.id===id); return item && {href:`#lesson-${encodeURIComponent(item.id)}`,image,meta:item.duration||'课程',title:item.title,summary:item.summary||''};
     }).filter(Boolean);
@@ -98,16 +117,28 @@
       {href:'#video-BV1eN411J7Q9',image:window.ZHIXING_VIDEO_COVERS?.BV1eN411J7Q9 || '',meta:'你我伙伴 · 科普视频',title:'怎么选择适合自己的避孕方法',summary:'认识不同的避孕选择。'},
       {href:'#video-BV1p8411c75r',image:window.ZHIXING_VIDEO_COVERS?.BV1p8411c75r || '',meta:'女童保护 · 科普视频',title:'认识身体和隐私部位',summary:'和孩子一起认识身体与隐私。'}
     ];
-    const selectedArticles=[['adult-anatomy-internal-female','assets/anatomy/female-reproductive-blausen-zh.png'],['adult-anatomy-internal-male','assets/anatomy/Human_male_reproductive_system_zh.svg'],['guide-period-pain-heavy',assets.period]].map(([id,image])=>{
-      const item=articles.find(x=>x.id===id); return item && {href:`#read/${encodeURIComponent(item.id)}`,image,meta:en?'Article':'科普文章',title:item.title,summary:item.summary||item.question||''};
-    }).filter(Boolean);
+    const femaleArticles = [
+      {href:'#read/adult-anatomy-internal-female', meta:en?'Article':'科普文章', title:en?'Female reproductive anatomy':'认识女性常见生殖结构', summary:en?'Overview of common female reproductive structures.':'用示意图认识盆腔中的结构及其作用。'},
+      {href:'#read/adult-anatomy-vulva-clitoris', meta:en?'Article':'科普文章', title:en?'Vulva and clitoris':'认识外阴与阴蒂', summary:en?'External structures and their functions.':'认识外阴各部分及阴蒂的位置与作用。'},
+      {href:'#read/p03', meta:en?'Article':'科普文章', title:en?'First period':'第一次月经怎么办', summary:en?'What to know about the first period.':'知道初潮是可能发生的变化，并找到用品与帮助。'}
+    ];
+    const maleArticles = [
+      {href:'#read/adult-anatomy-internal-male', meta:en?'Article':'科普文章', title:en?'Male reproductive anatomy':'认识男性常见生殖结构', summary:en?'Overview of common male reproductive structures.':'结合剖面图认识睾丸、附睾、输精管及相关腺体。'},
+      {href:'#read/prior-body-penis', meta:en?'Article':'科普文章', title:en?'Penis basics':'认识阴茎', summary:en?'Basic structure and common questions.':'认识阴茎的基本结构与常见问题。'},
+      {href:'#read/adult-foreskin-care', meta:en?'Article':'科普文章', title:en?'Foreskin care':'包皮护理', summary:en?'Everyday care for the foreskin.':'了解日常清洁与何时需要关注。'}
+    ];
+
+    featuredGroup(en?'Girl body':'女孩身体',en?'Girl topics':'女孩相关','#topic/body',femaleArticles,'article');
+    featuredGroup(en?'Boy body':'男孩身体',en?'Boy topics':'男孩相关','#topic/body',maleArticles,'article');
     featuredGroup(en?'Lessons':'精选课程',en?'All lessons':'全部课程','#teaching',selectedLessons,'lesson');
     featuredGroup(en?'Videos':'科普视频',en?'All videos':'全部视频','#media',videos,'video');
-    featuredGroup(en?'Understanding the body':'认识身体',en?'All body topics':'查看全部身体知识','#topic/body',selectedArticles,'article');
+
     list.replaceChildren();
-    const heading=document.createElement('h2'); heading.className='directory-topics-title'; heading.textContent=en?'Explore by topic':'按主题浏览'; list.append(heading);
+    const heading=document.createElement('h2'); heading.className='directory-topics-title'; heading.textContent=en?'Shared topics':'共同主题'; list.append(heading);
     const links=document.createElement('div'); links.className='directory-topic-links';
-    items.filter(item=>item.id).forEach(item=>{
+    // 共同主题：边界、关系、隐私、帮助等，不混入性别特定内容
+    const sharedIds = ['boundaries','relationships','privacy','contraception','sti','gender'];
+    items.filter(item=>item.id && sharedIds.includes(item.id)).forEach(item=>{
       const link=document.createElement('a'); link.className='directory-topic-link'; link.href=`#topic/${item.id}`; link.textContent=en?item.en:item.zh; links.append(link);
     });
     list.append(links);
@@ -120,10 +151,11 @@
   const data=window.CONTENT_DATA;
   const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;};
   const bodyGroups=[
-    {title:'认识生殖结构',ids:['adult-anatomy-internal-female','adult-anatomy-internal-male','adult-anatomy-vulva-clitoris','adult-anatomy-hymen','prior-body-vulva','prior-body-penis']},
-    {title:'生殖细胞与身体发育',ids:['adult-anatomy-eggs-ovulation','adult-anatomy-semen-dreams','adult-anatomy-development']},
-    {title:'发育、月经与身体变化',ids:['prior-puberty','p03','new-y04','adult-period-cycle-products','adult-breast-development-diversity','age-adult-arousal-variations']},
-    {title:'身体护理与常见问题',ids:['p11','age-preschool-body-boundaries','new-y01','age-primary-life-origin','adult-vaginal-discharge','adult-foreskin-care','extra-erection-care','extra-menopause-comfort','extra-postpartum-intimacy','knowledge-self-body']}
+    {title:'女性生殖结构',ids:['adult-anatomy-internal-female','adult-anatomy-vulva-clitoris','adult-anatomy-hymen','prior-body-vulva','adult-vaginal-discharge','adult-breast-development-diversity']},
+    {title:'男性生殖结构',ids:['adult-anatomy-internal-male','prior-body-penis','adult-foreskin-care','extra-erection-care','adult-anatomy-semen-dreams']},
+    {title:'生殖细胞与身体发育',ids:['adult-anatomy-eggs-ovulation','adult-anatomy-development']},
+    {title:'发育、月经与身体变化',ids:['prior-puberty','p03','new-y04','adult-period-cycle-products','age-adult-arousal-variations']},
+    {title:'身体护理与常见问题',ids:['p11','age-preschool-body-boundaries','new-y01','age-primary-life-origin','extra-menopause-comfort','extra-postpartum-intimacy','knowledge-self-body']}
   ];
   function articleCard(entry) {
     const card=make('article','topic-entry');
