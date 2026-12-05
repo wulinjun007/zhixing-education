@@ -80,6 +80,22 @@
       ],sources:[sources.female,sources.sperm]
     },
     {
+      id:'adult-anatomy-female-body-overview',title:'认识女性整体身体结构',question:'从整体上看，主要器官和骨骼在身体的什么位置？',
+      summary:'用正面、骨骼和肌肉示意图，帮助建立女性身体整体结构的空间概念。',
+      illustration:{url:'assets/anatomy/female-body-front-organs.jpg',alt:'女性整体身体正面结构示意图，标注主要器官',author:'本站教育示意图',sourceUrl:'',license:'教育用AI生成',licenseUrl:'',changes:'未修改'},
+      extraIllustrations:[
+        {src:'assets/anatomy/female-body-skeleton.jpg',alt:'女性骨骼正面示意图',caption:'骨骼正面示意：颅骨、脊柱、肋骨、骨盆、股骨等主要骨骼位置。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-skeleton-back.jpg',alt:'女性骨骼背面示意图',caption:'背面骨骼视角，帮助对照脊柱与骨盆关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-body-muscles.jpg',alt:'女性肌肉系统正面示意图',caption:'主要浅层肌肉群示意，便于理解体表与内部结构的关系。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/female-torso-organs.jpg',alt:'女性躯干主要器官示意图',caption:'躯干正面器官分布：心脏、肺、肝、胃、肾、子宫等。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
+      sections:[
+        {heading:'整体视角',body:'认识身体可以从骨骼、肌肉和主要器官三个层面入手。骨骼提供支撑，肌肉负责运动，胸腔和腹腔内的器官完成呼吸、循环、消化等功能。图示为简化教育图，实际位置和大小存在个体差异。'},
+        {heading:'主要器官位置',body:'心脏和肺位于胸腔；肝、胃、脾、肠主要在腹腔；肾脏在腰部后方；膀胱和子宫位于盆腔。生殖相关结构位于盆腔和会阴区域。对照示意图有助于理解相对位置，但不能替代医学影像或专业诊断。'},
+        {heading:'个体差异',body:'身高、体型、器官位置和大小会因人而异，也可能受疾病、手术或发育差异影响。有持续不适或疑问时，应咨询正规医疗机构。'}
+      ],sources:[sources.female,sources.sperm]
+    },
+    {
       id:'adult-vaginal-discharge',title:'阴道分泌物：正常变化与何时就医',question:'发现分泌物，是不是一定有感染？',summary:'了解分泌物的常见变化与需要咨询医生的信号。',
       sections:[
         {heading:'变化可能是正常的',body:'阴道分泌物有助于维持湿润和清洁。没有明显异味的透明或白色分泌物较常见；量和质地可能随月经周期变化。不能仅凭一项表现自行判断是否感染。'},
