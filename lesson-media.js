@@ -59,13 +59,13 @@
   }
   mountTopics();
   if (topics && typeof MutationObserver !== 'undefined') new MutationObserver(mountTopics).observe(topics,{childList:true});
-  const list = document.getElementById('teaching-list');
+  const list = document.getElementById('teaching');
   if (!list) return;
   function mount() {
     list.querySelectorAll('.teaching-card').forEach(card => {
       if (card.dataset.mediaProcessed === 'true') return;
       card.dataset.mediaProcessed = 'true';
-      const lessonId = card.id.replace(/^lesson-/, '');
+      const lessonId = card.dataset.lessonId || card.id.replace(/^lesson-/, '');
       const selection = mediaByLesson[lessonId];
       const isComic = Number.isInteger(selection) && selection >= 0 && selection < scenes.length;
       const media = isComic ? {alt: scenes[selection]} : assets[selection];
@@ -102,7 +102,7 @@
     });
   }
   mount();
-  if (typeof MutationObserver !== 'undefined') new MutationObserver(mount).observe(list,{childList:true});
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(mount).observe(list,{childList:true,subtree:true});
   else {
     window.AGE_STAGE?.onChange(() => { mount(); mountTopics(); });
     ['teaching-audience','teaching-topic'].forEach(id=>document.getElementById(id)?.addEventListener('change',mount));

@@ -25,6 +25,7 @@
       id:'adult-anatomy-internal-female',title:'认识女性常见生殖结构',question:'卵巢、输卵管、子宫、宫颈和阴道分别在哪里？',
       summary:'用示意图和简明介绍认识盆腔中的结构，了解它们各自的作用。',
       illustration:{url:'assets/anatomy/female-reproductive-structure.jpg',alt:'女性内生殖器结构示意图，标注卵巢、输卵管、子宫等部位',author:'Chunjie11',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',changes:'未修改'},
+      extraIllustrations:[{src:'assets/anatomy/female-reproductive-blausen-zh.png',alt:'女性生殖系统位置示意，标注子宫、卵巢、输卵管、宫颈和阴道等结构',caption:'女性生殖系统的另一种视角。图示为简化示意，实际身体结构存在个体差异。',credit:'BruceBlaus 原作，Witcater 简体中文改编；本站未再修改，CC BY-SA 3.0',sourceName:'Wikimedia Commons 图片来源',sourceUrl:'https://commons.wikimedia.org/wiki/File:Blausen_0399_FemaleReproSystem_01_CHS_%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E7%B3%BB%E7%BB%9F_%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87.png',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}],
       sections:[
         {heading:'从外到内认识',body:'外阴指身体外部的相关结构，包括阴唇、阴蒂和阴道口。阴道是通向宫颈的肌性管道；宫颈是子宫的下部。尿道口和阴道口是不同的开口。图示帮助认识位置，但每个人的身体可能有自然差异。'},
         {heading:'卵巢、输卵管和子宫',body:'卵巢参与产生激素，卵细胞在卵巢中发育；排卵时卵细胞可能被输卵管捕获。输卵管是卵细胞运输的通道，受精通常发生在输卵管。子宫是怀孕后胚胎可能着床并继续发育的地方。'},

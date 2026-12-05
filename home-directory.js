@@ -23,11 +23,12 @@
   const mature=['high','adult','educator'];
   const items=[
     {id:'body',zh:'认识身体',en:'The Human Body',query:'身体',image:'blossom',stages:all},
-    {id:'puberty',zh:'青春期与成长',en:'Puberty and Growing Up',query:'青春期',image:'school',stages:['primary','middle','high','educator']},
+    {id:'puberty',zh:'青春期与成长',en:'Puberty and Growing Up',query:'青春期',image:'school',stages:['primary','middle','high','adult','educator']},
     {id:'period',zh:'月经与身体变化',en:'Periods and Body Changes',query:'月经',image:'period',stages:['primary','middle','high','adult','educator']},
     {id:'relationships',zh:'关系与沟通',en:'Relationships and Communication',query:'沟通',image:'friends',stages:all},
     {id:'boundaries',zh:'身体边界与同意',en:'Boundaries and Consent',query:'边界',image:'family',stages:all},
     {id:'intimacy',zh:'亲密关系与身体',en:'Intimacy and the Body',query:'亲密',image:'book',stages:mature},
+    {id:'physiology',zh:'性生理与身体反应',en:'Sexual Physiology and Body Responses',query:'身体反应',image:'health',stages:['adult','educator']},
     {id:'gender',zh:'性别与性取向',en:'Gender and Orientation',query:'性取向',image:'access',stages:older},
     {id:'contraception',zh:'避孕与生育选择',en:'Contraception and Reproductive Choices',query:'避孕',image:'meds',stages:mature},
     {id:'sti',zh:'性传播感染与健康',en:'Sexually Transmitted Infections',query:'感染',image:'health',stages:mature},
@@ -36,6 +37,20 @@
     {zh:'文章与常见问题',en:'Questions and Articles',href:'#library',image:'book',stages:all},
     {zh:'找到帮助',en:'Finding Support',href:'#help',image:'consultation',stages:all}
   ];
+  // Explicit topic memberships preserve closely related content even when its title uses different words.
+  // New records can opt into these pages using the corresponding topic identifier.
+  const topicMappings={
+    puberty:{articles:['p04','prior-puberty','new-y04','new-y07','adult-breast-development-diversity','adult-anatomy-semen-dreams'],lessons:['puberty-periods','puberty-changes'],topics:['puberty'],keywords:['青春期','身体发育','生长发育','遗精','月经初潮']},
+    period:{articles:['p03','new-y05','adult-period-cycle-products','adult-anatomy-eggs-ovulation','extra-menopause-comfort','extra-unusual-bleeding'],lessons:['puberty-periods'],topics:['period','menstruation'],keywords:['月经','经期','痛经','绝经']},
+    relationships:{articles:['p02','p05','prior-consent','prior-intimacy','new-y03','new-y08','extra-desire-communication','knowledge-controlling-relationship'],lessons:['consent-dialogue','adult-communication','adult-first-intimacy'],topics:['relationships'],keywords:['亲密关系','伴侣沟通','朋友之间','同伴压力']},
+    boundaries:{articles:['p01','p05','prior-consent','prior-support','new-y01','new-y02','new-y11','age-preschool-body-boundaries','age-primary-school-respect'],lessons:['care-respect','child-boundary','consent-dialogue','age-lesson-preschool-boundaries','age-lesson-primary-respect'],topics:['boundaries','consent'],keywords:['身体边界','身体自主','性同意','尊重边界']},
+    intimacy:{articles:['p08','prior-intimacy','prior-pain','prior-myths','extra-desire-communication','extra-menopause-comfort','extra-postpartum-intimacy','age-adult-intimacy-basics','age-adult-myths-evidence'],lessons:['adult-communication','adult-first-intimacy'],topics:['intimacy'],keywords:['亲密接触','亲密行为','性行为','性交疼痛']},
+    physiology:{articles:['age-adult-arousal-variations','prior-body-vulva','prior-body-penis','extra-erection-care','adult-anatomy-vulva-clitoris','adult-anatomy-semen-dreams','extra-desire-communication','extra-menopause-comfort','age-adult-myths-evidence'],lessons:['adult-communication'],topics:['physiology','sexual-physiology'],keywords:['性生理','性反应','身体反应','性唤起','性高潮','勃起变化']},
+    gender:{articles:['p02','new-y10','knowledge-gender-orientation'],lessons:[],topics:['gender','orientation'],keywords:['性别认同','性别表达','性取向']},
+    contraception:{articles:['p07','prior-contraception','prior-condom','prior-emergency','prior-pregnancy-test','extra-barrier-care','extra-fertility-planning','knowledge-fertility-window','knowledge-contraception-compare','knowledge-pregnancy-options'],lessons:['protect-pregnancy-sti','adult-health-options','adult-condom-steps'],topics:['contraception'],keywords:['避孕','安全套','受孕','怀孕检测','验孕']},
+    sti:{articles:['p07','prior-sti','prior-hiv-pep','extra-hpv-screen','extra-hepatitis-b','extra-testing-window','extra-barrier-care','knowledge-sti-specific','knowledge-hiv-treatment','topic-sti-syphilis','topic-sti-gonorrhoea','topic-sti-genital-warts','topic-sti-hiv-aids'],lessons:['protect-pregnancy-sti','urgent-care'],topics:['sti','sexual-health-infections'],keywords:['性传播感染','性传播疾病','梅毒','淋病','衣原体','HIV','HPV']},
+    privacy:{articles:['p01','p06','new-y02','new-y06','new-y09','new-y11','age-primary-school-respect','knowledge-check-claims'],lessons:['child-privacy','online-pressure','age-lesson-primary-respect'],topics:['privacy','information'],keywords:['网络隐私','网络安全','健康信息','私密照片','网络骚扰']}
+  };
   const stageLabel={preschool:'学前阶段（3–6 岁照护者）',primary:'小学阶段',middle:'初中阶段',high:'高中阶段',adult:'成人',educator:'家长与教育者'};
   const stageEnglish={preschool:'Preschool with a caregiver',primary:'Primary school',middle:'Middle school',high:'High school',adult:'Adults',educator:'Parents and educators'};
   function render() {
@@ -95,7 +110,6 @@
     link.addEventListener('click',()=>{['teaching-audience','teaching-topic'].forEach(id=>{const select=document.getElementById(id);if(select && select.value){select.value='';select.dispatchEvent(new Event('change'));}});const target=document.getElementById(`lesson-${entry.id}`);if(target)target.open=true;});
     title.append(link);text.append(make('p','topic-entry-type','课程'),title,make('p','topic-entry-summary',entry.summary||''));card.append(text);return card;
   }
-  function queryText(entry) {return [entry.title,entry.summary,entry.question,entry.ageNote,...(entry.sections||[]).map(x=>`${x.heading||''} ${x.body||''}`),...(entry.objectives||[]),...(entry.steps||[]).map(x=>`${x.title||''} ${x.body||''}`),entry.scenario?.prompt,...(entry.reflection||[])].join(' ');}
   function addGroup(container,title,entries,renderer){if(!entries.length)return;const section=make('section','topic-group');section.append(make('h2','topic-group-title',title));const grid=make('div','topic-entry-grid');entries.forEach(entry=>grid.append(renderer(entry)));section.append(grid);container.append(section);}
   function renderTopic(){
     if(!location.hash.startsWith('#topic/')){topicView.hidden=true;if(!location.hash.startsWith('#read/'))window.ZHIXING_TOPIC_ORIGIN=null;return;}
@@ -123,13 +137,15 @@
       const rest=available.filter(x=>x.topic==='body'&&!used.has(x.id));addGroup(content,'更多身体知识',rest,articleCard);
       addGroup(content,'相关课程',lessons.filter(x=>x.topic==='body'),lessonCard);
     }else{
-      const query=stage==='preschool'&&topic.query==='沟通'?'表达':topic.query;
-      // 青春期和月经专题只匹配标题，避免文章正文顺带提及产生无关结果。
-      const directText=x=>x.title||'';
-      const matcher=(id==='puberty'||id==='period')?directText:queryText;
-      let related=available.filter(x=>matcher(x).includes(query));
-      if(id==='gender'){const exact=available.find(x=>x.id==='knowledge-gender-orientation');if(exact)related=[exact,...related.filter(x=>x!==exact)];}
-      const relatedLessons=lessons.filter(x=>matcher(x).includes(query));
+      const mapping=topicMappings[id] || {articles:[],lessons:[],topics:[id],keywords:[]};
+      const matches=(entry,explicitIds)=>{
+        if(explicitIds.includes(entry.id) || mapping.topics.includes(entry.topic)) return true;
+        // Limit fallback keywords to title and summary, so passing mentions in the body do not flood a topic.
+        const overview=[entry.title,entry.summary,entry.question].filter(Boolean).join(' ').toLocaleLowerCase();
+        return mapping.keywords.some(word=>overview.includes(word.toLocaleLowerCase()));
+      };
+      const related=available.filter(entry=>matches(entry,mapping.articles));
+      const relatedLessons=lessons.filter(entry=>matches(entry,mapping.lessons));
       addGroup(content,'相关文章',related,articleCard);
       addGroup(content,'相关课程',relatedLessons,lessonCard);
       if(!related.length&&!relatedLessons.length)content.append(make('p','topic-empty','当前阶段的专题内容仍待补充；可以切换阶段或返回首页浏览其他主题。'));

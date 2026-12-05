@@ -1,0 +1,16 @@
+/* Keep only the current section visible; existing hidden attributes still govern age access. */
+#home-page.page-views-ready > :not([data-view-active]) { display:none !important; }
+.page-view-unavailable { padding:48px 0 80px; color:#e8e0e5; line-height:1.7; }
+.stage-navigation a[aria-current="page"] { color:#fff; font-weight:700; }
+.stage-navigation a[aria-current="page"]::before { content:""; display:inline-block; width:3px; height:1em; margin-right:8px; vertical-align:-.12em; background:#f090b6; }
+#teaching:not([data-lesson-detail]) .lesson-detail-view { display:none; }
+#teaching[data-lesson-detail] > .layout > :not(.lesson-detail-view) { display:none; }
+#teaching[data-lesson-detail] .lesson-detail-view { max-width:780px; margin:0 auto; }
+.lesson-detail-back { display:inline-block; margin:0 0 24px; color:#f7a9c5; font-weight:700; }
+#teaching[data-lesson-detail] .teaching-card { border:0; box-shadow:none; }
+#teaching[data-lesson-detail] .teaching-summary { cursor:default; }
+#teaching[data-lesson-detail] .teaching-summary::after { display:none; }
+.teaching-list .teaching-summary::after { content:'进入课程 →'; }
+html[lang="en"] .teaching-list .teaching-summary::after { content:'Open lesson →'; }
+/* Include the whitespace on wrapped title lines in the actual link target. */
+.unified-title .unified-link { display:block; width:100%; }

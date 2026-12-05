@@ -38,6 +38,7 @@
       id:'adult-anatomy-eggs-ovulation', title:'卵细胞、排卵与月经周期',
       question:'卵细胞从哪里来？排卵、受精和月经有什么关系？',
       summary:'把卵巢、排卵、子宫内膜和月经串起来，理解周期存在差异。',
+      extraIllustrations:[{src:'assets/anatomy/menstrual-cycle-zh.png',alt:'以28天为例展示卵泡、激素和子宫内膜在月经周期中的变化',caption:'月经周期示意：28 天只是一个例子，周期长短和排卵时间因人而异，不能据此判断安全日期。',credit:'Chris 73 原作，KaurJmeb 中文改编，Dingar 简体中文改编；本站未再修改，CC BY-SA 3.0',sourceName:'Wikimedia Commons 图片来源',sourceUrl:'https://commons.wikimedia.org/wiki/File:MenstrualCycle_zh_hans.png',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}],
       sections:[
         {heading:'卵细胞与卵巢',body:'卵巢中有包含未成熟卵细胞的卵泡。激素变化会影响卵泡发育；排卵是卵巢释放卵细胞的过程。每个人的卵巢状态和排卵情况不同，也有周期不排卵的情况。'},
         {heading:'排卵后会发生什么',body:'排出后的卵细胞可能被输卵管捕获。若精子与卵细胞结合，受精通常发生在输卵管；形成的早期胚胎可继续移动，之后可能在子宫内膜着床。并不是每次排卵或受精都会形成妊娠。'},
@@ -62,6 +63,7 @@
       id:'adult-anatomy-development', title:'身体从共同的早期组织发育：理解差异',
       question:'不同人的生殖结构为什么既有相似之处，也有差异？',
       summary:'用简明语言了解胚胎早期组织、发育差异与尊重个人身体。',
+      extraIllustrations:[{src:'assets/anatomy/genital-development.png',alt:'人类外生殖结构从共同早期组织发展形成不同结构的医学示意图',caption:'外生殖结构的胚胎发育示意。图示为简化模型，身体发育和结构存在多样性。图中数字请参阅图片来源说明。',credit:'Sciencia58；本站未修改原图，CC0 1.0',sourceName:'Wikimedia Commons 图片来源',sourceUrl:'https://commons.wikimedia.org/wiki/File:Human_genitalia_-_development_1.png',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'}],
       sections:[
         {heading:'从早期组织开始',body:'胚胎发育早期，生殖系统相关结构有共同的组织基础。随后多种遗传和激素因素参与发育，形成不同的内部和外部结构。医学上的“共同来源”描述发育过程，并不意味着每个人的器官外观或功能完全相同。'},
         {heading:'身体不是只有一种模板',body:'人的染色体、激素、外生殖器和内部器官可能存在多种组合与发育差异。身体外观不能单独说明一个人的染色体、激素水平、性别认同或生育能力。'},

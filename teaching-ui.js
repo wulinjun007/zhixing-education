@@ -21,6 +21,8 @@
     return element;
   };
   const values = x => Array.isArray(x) ? x : [];
+  const detailView = make('div', 'lesson-detail-view');
+  refs.list.parentElement?.append(detailView);
   const audienceItems = values(data.audiences);
   const topicItems = values(data.topics);
   const labelFor = (items, id) => (items.find(item => item.id === id) || {}).label || id;
@@ -55,12 +57,32 @@
     section.append(list);
     return section;
   }
-  function card(lesson) {
+  function card(lesson, isDetail = false) {
     const details = make('details', 'teaching-card');
     details.id = `lesson-${lesson.id}`;
     const summary = make('summary', 'teaching-summary');
+    if (!isDetail) {
+      summary.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        location.hash = `#lesson-${encodeURIComponent(lesson.id)}`;
+      });
+    } else {
+      details.open = true;
+      summary.addEventListener('click', event => event.preventDefault());
+      details.removeAttribute('id');
+      details.dataset.lessonId = lesson.id;
+    }
     const summaryText = make('span', 'teaching-summary-text');
-    summaryText.append(make('strong', 'teaching-title', lesson.title), make('span', 'teaching-description', lesson.summary));
+    const title = make('strong', 'teaching-title', lesson.title);
+    if (isDetail) summaryText.append(title);
+    else {
+      const link = make('a', 'teaching-detail-link');
+      link.href = `#lesson-${encodeURIComponent(lesson.id)}`;
+      link.append(title);
+      summaryText.append(link);
+    }
+    summaryText.append(make('span', 'teaching-description', lesson.summary));
     const meta = make('span', 'teaching-meta', `${values(lesson.audiences).map(id => labelFor(audienceItems, id)).join('、')} · ${labelFor(topicItems, lesson.topic)} · ${lesson.duration || ''}`);
     summary.append(summaryText, meta);
     details.append(summary);
@@ -118,14 +140,32 @@
     const selectedAudience = refs.audience.value;
     const selectedTopic = refs.topic.value;
     const found = lessons.filter(item => window.AGE_STAGE?.allowsLesson(item) && (!selectedAudience || values(item.audiences).includes(selectedAudience)) && (!selectedTopic || item.topic === selectedTopic));
-    refs.list.replaceChildren(...found.map(card));
+    refs.list.replaceChildren(...found.map(lesson => card(lesson)));
     refs.count.textContent = `找到 ${found.length} 节课程`;
     refs.empty.hidden = found.length !== 0;
+    renderDetail();
+  }
+  function renderDetail() {
+    detailView.replaceChildren();
+    if (!location.hash.startsWith('#lesson-')) return;
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(8)); } catch (_) { /* malformed link */ }
+    const lesson = lessons.find(item => item.id === id);
+    const back = make('a', 'lesson-detail-back', '← 返回课程列表');
+    back.href = '#teaching';
+    detailView.append(back);
+    if (!lesson) {
+      detailView.append(make('h1', 'lesson-detail-title', '没有找到这节课程'));
+      return;
+    }
+    if (!window.AGE_STAGE?.allowsLesson(lesson)) return;
+    detailView.append(card(lesson, true));
   }
   initSelect(refs.audience, '所有学习对象', audienceItems);
   initSelect(refs.topic, '所有主题', topicItems);
   window.AGE_STAGE?.onChange(() => { refs.audience.value=''; refs.topic.value=''; render(); });
   refs.audience.addEventListener('change', render);
   refs.topic.addEventListener('change', render);
+  window.addEventListener('hashchange', renderDetail);
   render();
 })();

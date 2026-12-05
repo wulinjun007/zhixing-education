@@ -86,6 +86,15 @@
     if (english) { meta.lang = 'en'; title.lang = 'en'; }
 
     link.href = entry.destination;
+    // Navigate explicitly: filter changes or other DOM updates can remove a
+    // result during a click, cancelling the browser's default anchor action.
+    if (entry.destination.startsWith('#')) link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (location.hash !== entry.destination) {
+        event.preventDefault();
+        location.hash = entry.destination;
+      }
+    });
     if (entry.type === '课程') link.addEventListener('click', () => {
       // Reset only the course filters so that the target is present; the search filter is preserved.
       ['teaching-audience','teaching-topic'].forEach(id => {

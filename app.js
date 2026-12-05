@@ -250,6 +250,35 @@
       window.renderAnatomyLegend?.(figure, article);
       container.append(figure);
     }
+    // Additional educational illustrations follow the same adult-stage boundary
+    // as the main anatomy figure. Images are not links and can use the site viewer.
+    if (window.AGE_STAGE?.get() === 'adult' && Array.isArray(article.extraIllustrations)) {
+      article.extraIllustrations.forEach(media => {
+        if (!media || typeof media.src !== 'string' || !media.src || typeof media.alt !== 'string' || !media.alt.trim()) return;
+        const figure = node('figure', 'article-illustration article-extra-illustration');
+        const img = node('img');
+        img.src = media.src;
+        img.alt = media.alt;
+        img.loading = 'lazy';
+        img.addEventListener('error', () => {
+          img.hidden = true;
+          figure.insertBefore(node('p', 'article-image-error', isEnglish ? 'Image unavailable. See the source below.' : '图片暂时无法加载，可查看下方来源。'), figure.firstChild);
+        }, { once: true });
+        const caption = node('figcaption');
+        caption.append(node('span', '', media.caption || media.alt));
+        if (media.credit) caption.append(document.createTextNode(` · ${media.credit}`));
+        if (media.sourceUrl) {
+          caption.append(document.createTextNode(' · '));
+          caption.append(externalLink(media.sourceName || (isEnglish ? 'Image source' : '图片来源'), media.sourceUrl, 'source-link'));
+        }
+        if (media.licenseUrl) {
+          caption.append(document.createTextNode(' · '));
+          caption.append(externalLink(isEnglish ? 'License' : '许可条款', media.licenseUrl, 'source-link'));
+        }
+        figure.append(img, caption);
+        container.append(figure);
+      });
+    }
     (article.sections || []).forEach(section => {
       const block = node('section', 'article-section');
       block.append(node('h2', '', section.heading), node('p', '', section.body));
@@ -274,7 +303,7 @@
     const hash = `#${id}`;
     if (location.hash === hash) {
       route();
-      document.getElementById(id)?.scrollIntoView();
+      window.scrollTo({top:0,behavior:'instant'});
     } else location.hash = hash;
   }
   function route() {
@@ -311,7 +340,9 @@
     const returningFromArticle = !refs.article.hidden;
     refs.article.hidden = true;
     refs.home.hidden = false;
-    if (location.hash) {
+    // Page-like section transitions and deep links are handled by page-views.js.
+    // Keep the previous behavior for installations that do not load that optional script.
+    if (location.hash && !refs.home.classList?.contains('page-views-ready')) {
       let targetId = '';
       try { targetId = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
       if (returningFromArticle || targetId === 'library' || targetId === 'help') {
