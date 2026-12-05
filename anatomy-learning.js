@@ -96,6 +96,25 @@
       ],sources:[sources.female,sources.sperm]
     },
     {
+      id:'adult-anatomy-organs-meridians',title:'主要器官位置与经脉示意',question:'不同部位有哪些重要器官？经脉大致怎么走？',
+      summary:'用带简短说明的器官图和经脉示意，帮助对照身体各部位的结构与传统经络概念。',
+      illustration:{url:'assets/anatomy/torso-organs-explained.jpg',alt:'躯干主要器官及功能简注示意图',author:'本站教育示意图',sourceUrl:'',license:'教育用AI生成',licenseUrl:'',changes:'未修改'},
+      extraIllustrations:[
+        {src:'assets/anatomy/head-neck-organs.jpg',alt:'头颈部主要结构示意图',caption:'头颈侧面：脑、喉、气管、食管的大致位置。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/pelvic-female.jpg',alt:'女性盆腔器官简化示意图',caption:'女性盆腔侧面简化：子宫、膀胱、直肠的相对位置。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/pelvic-male.jpg',alt:'男性盆腔器官简化示意图',caption:'男性盆腔侧面简化：膀胱、前列腺、直肠的相对位置。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/meridians-front.jpg',alt:'经脉正面示意',caption:'经脉正面示意（任脉、肺经、心经、脾经等）。图为教育简化，非精确穴位图。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/meridians-back.jpg',alt:'经脉背面示意',caption:'经脉背面示意（督脉、膀胱经等）。图为教育简化。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/age-proportions.jpg',alt:'儿童与成人身体比例对照',caption:'儿童与成人骨骼比例对照：儿童头身比更大。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
+      sections:[
+        {heading:'主要器官与功能',body:'心脏负责泵血，肺负责气体交换，肝参与代谢，胃和肠参与消化，肾负责过滤血液形成尿液。这些器官的位置可通过示意图大致对照，但个体差异存在，具体问题需咨询医生。'},
+        {heading:'盆腔结构',body:'盆腔内有膀胱、直肠，以及生殖相关器官。女性盆腔可见子宫等结构，男性可见前列腺等结构。示意图帮助理解相对位置。'},
+        {heading:'经脉示意',body:'经脉是传统医学中的概念，用于描述气血运行的通路。本站提供的经脉图为简化教育示意，帮助建立基本印象，不能替代专业中医诊断或治疗。'},
+        {heading:'年龄差异',body:'儿童与成人的身体比例不同，儿童头部相对身体更大。发育过程中比例会逐渐变化。'}
+      ],sources:[sources.female,sources.sperm]
+    },
+    {
       id:'adult-vaginal-discharge',title:'阴道分泌物：正常变化与何时就医',question:'发现分泌物，是不是一定有感染？',summary:'了解分泌物的常见变化与需要咨询医生的信号。',
       sections:[
         {heading:'变化可能是正常的',body:'阴道分泌物有助于维持湿润和清洁。没有明显异味的透明或白色分泌物较常见；量和质地可能随月经周期变化。不能仅凭一项表现自行判断是否感染。'},
