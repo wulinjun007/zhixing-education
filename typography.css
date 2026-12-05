@@ -59,3 +59,5 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .help-copy:hover { background: #47303c; }
 .help-copy-status { margin: 4px 0 0; min-height: 1.5em; color: #ece4eb; font-size: 13px; }
 .help-copy-status:empty { display: none; }
+/* 求助卡片的分类标签也需要在深色背景上清晰可见。 */
+.urgent-grid span { color: #f3bba3; font-size: 13px; }
