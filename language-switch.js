@@ -7,7 +7,7 @@
   try { const saved=localStorage.getItem(KEY); if (supported.has(saved)) locale=saved; } catch (_) {}
   const words = {
     '跳到主要内容':'Skip to main content','/ 身体与成长':'/ Bodies & Growing Up',
-    '分龄学习':'Learning stages','知识库':'Knowledge','课程':'Lessons','科普视频':'Videos','资料':'Resources','需要帮助':'Get help',
+    '分龄学习':'Learning stages','知识库':'Knowledge','认识身体':'Understanding the body','课程':'Lessons','科普视频':'Videos','资料':'Resources','需要帮助':'Get help',
     '选择学习阶段':'Choose a learning stage','默认展示学前阶段，建议照护者陪同；可随时切换。':'Preschool is shown by default. A caregiver should accompany children; change this at any time.',
     '3–6 岁 · 学前':'Ages 3–6 · Preschool','6–12 岁 · 小学':'Ages 6–12 · Primary','12–15 岁 · 初中':'Ages 12–15 · Middle school','15–18 岁 · 高中':'Ages 15–18 · High school','18 岁及以上 · 成人':'Ages 18+ · Adults','家长与教育者':'Parents & educators',
     '探索':'Explore','资料与来源':'Sources','关于阶段与隐私':'About stages & privacy',

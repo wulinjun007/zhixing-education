@@ -22,17 +22,17 @@
   const older=['middle','high','adult','educator'];
   const mature=['high','adult','educator'];
   const items=[
-    {id:'body',zh:'认识身体',en:'The Human Body',query:'身体',image:'blossom',stages:all},
-    {id:'puberty',zh:'青春期与成长',en:'Puberty and Growing Up',query:'青春期',image:'school',stages:['primary','middle','high','adult','educator']},
-    {id:'period',zh:'月经与身体变化',en:'Periods and Body Changes',query:'月经',image:'period',stages:['primary','middle','high','adult','educator']},
+    {id:'body',zh:'认识身体：人类生殖系统',en:'The Human Reproductive System',query:'身体',image:'blossom',stages:all},
+    {id:'puberty',zh:'青春期',en:'Puberty and Growing Up',query:'青春期',image:'school',stages:['primary','middle','high','adult','educator']},
+    {id:'period',zh:'月经周期',en:'Menstrual Cycle',query:'月经',image:'period',stages:['primary','middle','high','adult','educator']},
     {id:'relationships',zh:'关系与沟通',en:'Relationships and Communication',query:'沟通',image:'friends',stages:all},
     {id:'boundaries',zh:'身体边界与同意',en:'Boundaries and Consent',query:'边界',image:'family',stages:all},
-    {id:'intimacy',zh:'亲密关系与身体',en:'Intimacy and the Body',query:'亲密',image:'book',stages:mature},
-    {id:'physiology',zh:'性生理与身体反应',en:'Sexual Physiology and Body Responses',query:'身体反应',image:'health',stages:['adult','educator']},
-    {id:'gender',zh:'性别与性取向',en:'Gender and Orientation',query:'性取向',image:'access',stages:older},
-    {id:'contraception',zh:'避孕与生育选择',en:'Contraception and Reproductive Choices',query:'避孕',image:'meds',stages:mature},
-    {id:'sti',zh:'性传播感染与健康',en:'Sexually Transmitted Infections',query:'感染',image:'health',stages:mature},
-    {id:'privacy',zh:'网络、隐私与信息',en:'Privacy and Information',query:'隐私',image:'notebook',stages:all},
+    {id:'intimacy',zh:'性行为',en:'Sexual Activity',query:'亲密',image:'book',stages:mature},
+    {id:'physiology',zh:'性生理',en:'Sexual Physiology',query:'身体反应',image:'health',stages:['adult','educator']},
+    {id:'gender',zh:'性取向',en:'Sexual Orientation',query:'性取向',image:'access',stages:older},
+    {id:'contraception',zh:'避孕',en:'Contraception',query:'避孕',image:'meds',stages:mature},
+    {id:'sti',zh:'性传播疾病',en:'Sexually Transmitted Infections',query:'感染',image:'health',stages:mature},
+    {id:'privacy',zh:'性与信息',en:'Sex and Information',query:'隐私',image:'notebook',stages:all},
     {zh:'学习课程',en:'Learning Together',href:'#teaching',image:'school',stages:all},
     {zh:'文章与常见问题',en:'Questions and Articles',href:'#library',image:'book',stages:all},
     {zh:'找到帮助',en:'Finding Support',href:'#help',image:'consultation',stages:all}
@@ -103,7 +103,7 @@
     }).filter(Boolean);
     featuredGroup(en?'Lessons':'精选课程',en?'All lessons':'全部课程','#teaching',selectedLessons,'lesson');
     featuredGroup(en?'Videos':'科普视频',en?'All videos':'全部视频','#media',videos,'video');
-    featuredGroup(en?'Explore':'认识身体',en?'View all content':'查看全部内容','#knowledge',selectedArticles,'article');
+    featuredGroup(en?'Understanding the body':'认识身体',en?'All body topics':'查看全部身体知识','#topic/body',selectedArticles,'article');
     list.replaceChildren();
     const heading=document.createElement('h2'); heading.className='directory-topics-title'; heading.textContent=en?'Explore by topic':'按主题浏览'; list.append(heading);
     const links=document.createElement('div'); links.className='directory-topic-links';
