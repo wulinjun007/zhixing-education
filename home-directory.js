@@ -156,6 +156,8 @@
     const name=topic.zh;
     const banner=make('div','topic-hero');const image=make('img','topic-hero-image');image.src=assets[topic.image];image.alt='';image.addEventListener('error',()=>{image.hidden=true;},{once:true});
     const titleBox=make('div','topic-hero-text');titleBox.append(make('p','topic-hero-kicker',topic.en),make('h1','topic-heading',name));banner.append(image,titleBox);content.append(banner);
+    // Optional illustrated guide for this topic (topic-guide.js).
+    window.renderTopicGuide?.(content,id);
     const available=(data?.articles||[]).filter(entry=>window.AGE_STAGE.allowsArticle(entry));
     const lessons=(window.TEACHING_LESSONS||[]).filter(entry=>window.AGE_STAGE.allowsLesson(entry));
     if(id==='body'){

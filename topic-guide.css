@@ -1,0 +1,31 @@
+/* Illustrated guide blocks on the body, puberty and menstrual-cycle topic pages. */
+.topic-guide { margin-top:34px; }
+.topic-guide-intro { margin:0 0 4px; color:#3f383c; font-size:17px; line-height:1.85; }
+.topic-guide-title { margin:38px 0 14px; color:#272025; font-size:20px; line-height:1.4; }
+.topic-guide-list { display:grid; gap:22px; }
+.topic-guide-item { padding-left:16px; border-left:2px solid #eadfe3; }
+.topic-guide-term { margin:0 0 6px; color:#2c2529; font-size:16px; line-height:1.5; }
+.topic-guide-text { margin:0; color:#544b50; font-size:15px; line-height:1.85; }
+.topic-timeline { margin:0; padding:0; list-style:none; display:grid; gap:0; border-top:1px solid #eee6e9; }
+.topic-timeline li { display:grid; grid-template-columns:96px 48px minmax(0,1fr); gap:12px; align-items:baseline; padding:13px 2px; border-bottom:1px solid #eee6e9; }
+.topic-timeline-age { color:#8f4963; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.topic-timeline-who { color:#7b7176; font-size:13px; }
+.topic-timeline-text { color:#544b50; font-size:15px; line-height:1.7; }
+.topic-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 24px; }
+.topic-figure { margin:0; }
+.topic-figure img { display:block; width:100%; height:auto; border:1px solid #eee6e9; border-radius:4px; background:#f7f3f4; }
+.topic-figure img[hidden] { display:none; }
+.topic-figure-caption { display:block; margin-top:10px; color:#3f383c; font-size:14px; line-height:1.8; }
+.topic-figure-credit { display:block; margin-top:5px; color:#857b80; font-size:12px; line-height:1.7; }
+.topic-figure-credit a { color:#8d4766; text-decoration:underline; text-underline-offset:3px; }
+.topic-guide-note { margin:26px 0 0; padding-top:14px; border-top:1px solid #eee6e9; color:#7a7075; font-size:13px; line-height:1.8; }
+@media(max-width:650px) {
+  .topic-guide { margin-top:28px; }
+  .topic-guide-intro { font-size:16px; }
+  .topic-guide-title { font-size:18px; margin-top:32px; }
+  .topic-figures { grid-template-columns:minmax(0,1fr); gap:26px; }
+  .topic-timeline li { grid-template-columns:auto 1fr; gap:6px 10px; }
+  .topic-timeline-age { grid-row:1; }
+  .topic-timeline-who { grid-row:1; }
+  .topic-timeline-text { grid-column:1 / -1; }
+}
