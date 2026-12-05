@@ -1,4 +1,7 @@
 .photo-fallback { min-height: 180px; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 20px; background: #edecea; color: #4c4c4c; font-size: 14px; text-align: center; }
 .photo-fallback[hidden] { display: none !important; }
+/* 主题样式给图片设置了 display:block；失败时必须让 hidden 生效。 */
+img[data-photo][hidden] { display: none !important; }
+.av-rail .photo-fallback { min-height: 0; aspect-ratio: 4 / 5; border-radius: 6px; background: #252528; color: #d0ccd0; }
 .photo-credits-footer { margin: 0; padding: 18px 24px; border-top: 1px solid #dedbd7; color: #555; font: 13px/1.6 system-ui,sans-serif; text-align: center; }
 .photo-credits-footer a { color: #483b83; text-decoration: underline; text-underline-offset: 3px; }
