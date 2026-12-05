@@ -132,7 +132,12 @@
         {src:'assets/anatomy/position-standing-2.jpg',alt:'站立位手绘示意二',caption:'站立位另一种手绘简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-kneeling-2.jpg',alt:'跪姿手绘示意二',caption:'跪姿另一种手绘简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-sitting-face.jpg',alt:'面对面坐姿示意',caption:'面对面坐姿简化示意。强调沟通与自愿。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
-        {src:'assets/anatomy/position-sitting-beside.jpg',alt:'坐姿陪伴示意',caption:'坐姿陪伴简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+        {src:'assets/anatomy/position-sitting-beside.jpg',alt:'坐姿陪伴示意',caption:'坐姿陪伴简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-face-lying.jpg',alt:'面对面躺卧示意',caption:'面对面躺卧简化示意。仅供成人参考，强调自愿与责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-lap.jpg',alt:'坐姿怀抱示意',caption:'坐姿怀抱简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-beside-lying.jpg',alt:'陪伴躺卧示意',caption:'陪伴躺卧简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-embrace.jpg',alt:'拥抱示意',caption:'拥抱简化示意。亲密接触需要双方自愿与责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
       ],
         {src:'assets/anatomy/position-side-abstract.jpg',alt:'侧卧亲密抽象手绘',caption:'更抽象的侧卧示意，强调亲密接触需要责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-above-abstract.jpg',alt:'上方亲密抽象手绘',caption:'抽象示意，不代表具体姿势推荐。发生性行为前请认真考虑后果。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
