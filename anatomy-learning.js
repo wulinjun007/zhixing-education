@@ -1,0 +1,79 @@
+/* 原创成人身体知识：依据下列医学机构资料整理，待独立专业审核。 */
+(() => {
+  'use strict';
+  if (!window.CONTENT_DATA || !Array.isArray(window.CONTENT_DATA.articles)) return;
+  const sources = {
+    female:{name:'美国国家癌症研究所：女性生殖系统',url:'https://training.seer.cancer.gov/anatomy/reproductive/female/'},
+    ovary:{name:'美国国家癌症研究所：卵巢',url:'https://training.seer.cancer.gov/anatomy/reproductive/female/ovaries.html'},
+    vulva:{name:'英国 NHS：外阴护理',url:'https://www.kentcht.nhs.uk/leaflet/vulva-care/'},
+    sperm:{name:'美国国家医学图书馆：精子的路径',url:'https://medlineplus.gov/ency/imagepages/19073.htm'},
+    semen:{name:'美国国家医学图书馆：精子排出的路径',url:'https://medlineplus.gov/ency/anatomyvideos/000121.htm'},
+    foreskin:{name:'英国 NHS：包皮紧窄',url:'https://www.nhs.uk/conditions/phimosis/'},
+    pain:{name:'英国 NHS：睾丸疼痛',url:'https://www.nhs.uk/symptoms/testicle-pain/'},
+    discharge:{name:'英国 NHS：阴道分泌物',url:'https://www.nhs.uk/symptoms/vaginal-discharge/'},
+    periods:{name:'英国 NHS：月经',url:'https://www.nhs.uk/conditions/periods/'},
+    firstPeriod:{name:'英国 NHS：月经初潮与用品',url:'https://www.nhs.uk/conditions/periods/starting-periods/'},
+    fertility:{name:'英国 NHS：月经周期中的生育',url:'https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/'},
+    breast:{name:'美国国家癌症研究所：乳房的结构',url:'https://training.seer.cancer.gov/breast/anatomy.html'},
+    virginity:{name:'世界卫生组织：消除所谓的处女检查',url:'https://www.who.int/publications-detail-redirect/WHO-RHR-18.15'},
+    puberty:{name:'英国 NHS：青春期提早或延迟',url:'https://www.nhs.uk/conditions/early-or-delayed-puberty/'},
+    differences:{name:'英国 NHS：性发育差异',url:'https://www.nhs.uk/conditions/differences-in-sex-development/'}
+  };
+  const shared={audiences:['adult'],stageIds:['adult'],topic:'body',readingTime:'约 5 分钟',updatedAt:'2026-12-06',reviewer:'尚未经过独立专业审核',reviewStatus:'编辑初稿，尚未经过独立医学、教育、儿童保护或法律专业审核。',ageNote:'仅在成人阶段显示。身体状况各不相同，个人疑问请咨询正规医疗机构。'};
+  const articles=[
+    {
+      id:'adult-anatomy-internal-female',title:'认识女性常见生殖结构',question:'卵巢、输卵管、子宫、宫颈和阴道分别在哪里？',
+      summary:'用示意图和简明介绍认识盆腔中的结构，了解它们各自的作用。',
+      illustration:{url:'https://upload.wikimedia.org/wikipedia/commons/6/64/%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',alt:'女性内生殖器结构示意图，标注卵巢、输卵管、子宫等部位',author:'Chunjie11',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',changes:'未修改'},
+      sections:[
+        {heading:'从外到内认识',body:'外阴指身体外部的相关结构，包括阴唇、阴蒂和阴道口。阴道是通向宫颈的肌性管道；宫颈是子宫的下部。尿道口和阴道口是不同的开口。图示帮助认识位置，但每个人的身体可能有自然差异。'},
+        {heading:'卵巢、输卵管和子宫',body:'卵巢参与产生激素，卵细胞在卵巢中发育；排卵时卵细胞可能被输卵管捕获。输卵管是卵细胞运输的通道，受精通常发生在输卵管。子宫是怀孕后胚胎可能着床并继续发育的地方。'},
+        {heading:'认识差异',body:'身体形状、器官状态和生育能力会因人而异，也可能受疾病、手术或发育差异影响。一个人的价值不能由身体外观或生育能力决定；有持续不适时可以咨询医务人员。'}
+      ],sources:[sources.female,sources.ovary,sources.vulva,sources.fertility]
+    },
+    {
+      id:'adult-anatomy-internal-male',title:'认识男性常见生殖结构',question:'精子从哪里产生，怎样到达尿道？',
+      summary:'结合剖面图认识睾丸、附睾、输精管及相关腺体，并分清精子与精液。',
+      illustration:{url:'https://upload.wikimedia.org/wikipedia/commons/d/d9/Human_male_reproductive_system_zh.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',alt:'男性生殖系统中文剖面示意图，标注睾丸、附睾、输精管及尿道等',author:'Wumingbai',sourceUrl:'https://commons.wikimedia.org/wiki/File:Human_male_reproductive_system_zh.svg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',changes:'未修改'},
+      sections:[
+        {heading:'结构和路径',body:'睾丸产生精子和激素。精子进入附睾后继续成熟并储存，随后可经输精管向前输送；精囊和前列腺等产生的液体参与形成精液，最终经尿道排出。尿道也用于排尿，但两种过程受身体机制调节。'},
+        {heading:'精子与精液',body:'精子是生殖细胞；精液是射精时排出的液体，其中可含精子以及多种腺体分泌物。外观、量与生育能力不能凭单次观察判断；有疑问可以咨询正规医疗机构。'},
+        {heading:'疼痛和护理',body:'外部皮肤可用温水温和清洁。若包皮后退后不能恢复原位，或突然出现剧烈睾丸疼痛，应立即就医，不要等待自行缓解。'}
+      ],sources:[sources.sperm,sources.semen,sources.foreskin,sources.pain]
+    },
+    {
+      id:'adult-vaginal-discharge',title:'阴道分泌物：正常变化与何时就医',question:'发现分泌物，是不是一定有感染？',summary:'了解分泌物的常见变化与需要咨询医生的信号。',
+      sections:[
+        {heading:'变化可能是正常的',body:'阴道分泌物有助于维持湿润和清洁。没有明显异味的透明或白色分泌物较常见；量和质地可能随月经周期变化。不能仅凭一项表现自行判断是否感染。'},
+        {heading:'什么时候咨询医生',body:'如果气味、颜色或质地出现令你担心的变化，或伴随瘙痒、疼痛、排尿痛、盆腔痛或异常出血，可以到正规医疗机构咨询。医生会结合症状和必要检查判断原因。'},
+        {heading:'日常清洁',body:'温和清洗外阴即可，避免使用有香味的清洁产品和冲洗阴道内部；如果皮肤敏感或有症状，可向医护咨询适合自己的护理方式。'}
+      ],sources:[sources.discharge,sources.vulva]
+    },
+    {
+      id:'adult-period-cycle-products',title:'月经周期与用品：从变化到准备',question:'月经周期和用品应该怎样理解？',summary:'了解周期差异、用品选择与需要帮助的情况。',
+      sections:[
+        {heading:'周期不是固定日历',body:'月经周期从一次月经开始到下一次月经开始计算。周期长短和出血情况因人而异；排卵时间也有变化，不能仅靠日历判断一定不会怀孕。'},
+        {heading:'选择适合自己的用品',body:'卫生巾、棉条、月经杯及经期内裤各有使用方法。根据个人舒适度、说明书和使用环境选择，按说明及时更换或清洁；不需要为了证明什么而选择某种产品。'},
+        {heading:'需要帮助时',body:'如果疼痛或出血影响日常生活，或出血方式发生令你担忧的变化，可以咨询正规医疗机构；明显大量出血、晕厥或剧烈疼痛时应尽快就医。'}
+      ],sources:[sources.periods,sources.firstPeriod,sources.fertility]
+    },
+    {
+      id:'adult-foreskin-care',title:'包皮：了解差异和日常护理',question:'包皮可以后退的程度不同，是不是都需要手术？',summary:'了解包皮的自然差异、避免强行牵拉，以及出现异常时的就医信号。',
+      sections:[
+        {heading:'发育有时间差异',body:'包皮覆盖阴茎头部。婴幼儿和儿童的包皮常不能完全后退，随着成长可能逐渐松开；不要强行牵拉仍然附着的包皮，以免造成疼痛和损伤。单凭不能后退不等于一定需要手术。'},
+        {heading:'成年人的护理',body:'用温水温和清洗；可以无痛后退的包皮，清洗后应轻轻复位。避免香味强的肥皂或除臭产品刺激皮肤。如果出现疼痛、肿胀、排尿困难、分泌物或反复感染，向医生咨询。'},
+        {heading:'需要紧急处理的情况',body:'如果后退后的包皮卡住、无法恢复覆盖位置，应立即去急诊评估。不要强行处理或等待肿胀加重。'}
+      ],sources:[sources.foreskin]
+    },
+    {
+      id:'adult-breast-development-diversity',title:'乳房、发育差异与常见误解',question:'乳房大小、身体外观能说明什么？',summary:'了解乳房基础结构、发育差异和外观不能证明性经历的原因。',
+      sections:[
+        {heading:'乳房的基本结构',body:'乳房含有脂肪、结缔组织和腺体等结构；腺体中的小叶可产生乳汁，乳管将乳汁引向乳头。不同人的大小、形状和左右对称程度存在差异。'},
+        {heading:'身体发育的差异',body:'青春期变化开始的时间和过程各不相同。少数人可能有性发育差异，涉及染色体、激素或生殖器官等；具体情况需要专业评估，不能仅凭外观判断。'},
+        {heading:'外观不能证明性经历',body:'所谓“处女检查”没有科学依据。世界卫生组织指出，处女膜外观不能可靠地判断一个人是否有过阴道性交；身体外观也不应成为评价他人或施压的理由。'}
+      ],sources:[sources.breast,sources.puberty,sources.differences,sources.virginity]
+    }
+  ];
+  const existing=new Set(window.CONTENT_DATA.articles.map(item=>item.id));
+  window.CONTENT_DATA.articles.push(...articles.filter(item=>!existing.has(item.id)).map(item=>({...shared,...item})));
+})();

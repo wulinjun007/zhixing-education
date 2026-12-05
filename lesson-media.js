@@ -6,7 +6,7 @@
     classroom: {url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg/960px-An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg', alt:'乌干达学校的一节青春期教育课', source:'https://commons.wikimedia.org/wiki/File:An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg', author:'International Citizen Service / Remi Bumstead', license:'CC BY 2.0', licenseUrl:'https://creativecommons.org/licenses/by/2.0/', note:'乌干达学校的青春期教育场景'},
     consultation: {url:'https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&dpr=1&h=750&w=1260', alt:'医疗人员与来访者交流', source:'https://www.pexels.com/photo/doctor-talking-to-a-patient-6129681/', author:'RDNE Stock project', license:'Pexels License', licenseUrl:'https://www.pexels.com/license/', note:'通用医疗交流示意，不代表图中人物的健康状况'}
   };
-  // 自绘情境漫画只解释互动场景，不作为解剖或医疗操作图。
+  // AI 绘制的情境漫画只解释互动场景，不作为解剖或医疗操作图。
   const scenes = [
     '照护者询问孩子并尊重停止', '成年人交流感受与边界', '保护网络隐私并向可信任的成人求助',
     '月经用品与日历', '医生和成年患者交流', '成年伴侣与医生讨论计划生育和安全套包装',
@@ -29,11 +29,11 @@
     const y = Math.floor(index / 4) * 100;
     const image = new Image();
     image.onload = () => {
-      figure.style.backgroundImage = 'url("illustration-comic.png")';
+      figure.style.backgroundImage = 'url("illustration-comic-v2.png")';
       figure.style.backgroundPosition = `${x}% ${y}%`;
     };
     image.onerror = () => { figure.classList.add('media-unavailable'); figure.textContent = '漫画暂时无法加载'; };
-    image.src = 'illustration-comic.png';
+    image.src = 'illustration-comic-v2.png';
   }
   const topicScenes = {'人际关系':1,'价值、权利与文化':7,'理解性别':7,'暴力与安全':2,'健康与福祉技能':6,'人体与发育':3,'性与性行为':1,'性与生殖健康':4};
   const topics = document.getElementById('topic-grid');
@@ -79,7 +79,7 @@
       if (isComic) {
         setComic(figure, selection, media.alt);
         summary.append(figure);
-        credit.textContent = `自绘情境漫画：${media.alt}。仅用于理解交流场景，并非精确解剖或医疗操作示意图。`;
+        credit.textContent = `AI 绘制的情境漫画：${media.alt}。仅用于理解交流场景，并非精确解剖或医疗操作示意图。`;
       } else {
         const img = document.createElement('img');
         img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';

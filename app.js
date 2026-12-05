@@ -212,6 +212,27 @@
     const reviewer = typeof article.reviewer === 'string' && article.reviewer.trim() ? article.reviewer : '暂无，待审核';
     const updated = typeof article.updatedAt === 'string' && article.updatedAt.trim() ? article.updatedAt : '未记录';
     container.append(notice, node('p', 'article-reviewer', `独立专业审核者：${reviewer}`), node('p', 'article-updated', `内容更新时间：${updated}`));
+    // Illustrations are explicitly limited to the adult learning stage.
+    if (window.AGE_STAGE?.get() === 'adult' && article.illustration) {
+      const media = article.illustration;
+      const figure = node('figure', 'article-illustration');
+      const img = node('img');
+      img.src = media.url;
+      img.alt = media.alt;
+      img.loading = 'lazy';
+      img.addEventListener('error', () => {
+        img.hidden = true;
+        const fallback = node('p', 'article-image-error', '图片暂时无法加载，请通过下方来源链接查看原图。');
+        figure.insertBefore(fallback, figure.firstChild);
+      }, { once: true });
+      const caption = node('figcaption');
+      caption.append(node('span', '', `${media.alt} · 作者：${media.author} · ${media.changes} · `));
+      caption.append(externalLink('图片来源', media.sourceUrl, 'source-link'));
+      caption.append(document.createTextNode(' · '));
+      caption.append(externalLink(media.license, media.licenseUrl, 'source-link'));
+      figure.append(img, caption);
+      container.append(figure);
+    }
     (article.sections || []).forEach(section => {
       const block = node('section', 'article-section');
       block.append(node('h2', '', section.heading), node('p', '', section.body));

@@ -1,0 +1,7 @@
+.article-illustration { margin: 32px 0; padding: 20px; border: 1px solid #3b3b42; border-radius: 14px; background: #fff; }
+.article-illustration img { display: block; width: 100%; max-height: 620px; object-fit: contain; margin: 0 auto; }
+.article-illustration img[hidden] { display: none; }
+.article-illustration figcaption { padding-top: 16px; color: #45414a; font-size: 13px; line-height: 1.65; }
+.article-illustration a { color: #7a1644; text-decoration: underline; }
+.article-illustration .article-image-error { color: #302b31; }
+@media (max-width: 700px) { .article-illustration { margin: 24px 0; padding: 14px; } }
