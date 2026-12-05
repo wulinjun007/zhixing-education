@@ -52,3 +52,10 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 /* 搜索操作不被输入框挤窄。 */
 .av-search form > div:first-of-type button { flex: 0 0 auto; min-width: 72px; white-space: nowrap; background: #c91052; color: #fff; }
 .av-help, .stage-toggle, .media-card summary { background-color: #c91052; color: #fff; }
+
+/* 紧急号码可直接选择，也可主动复制。 */
+.help-number { color: #fff; font-weight: 750; user-select: all; }
+.help-copy { margin: 2px 3px; padding: 5px 10px; border: 1px solid #bf8099; border-radius: 7px; background: #2d2229; color: #ffd6e4; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.help-copy:hover { background: #47303c; }
+.help-copy-status { margin: 4px 0 0; min-height: 1.5em; color: #ece4eb; font-size: 13px; }
+.help-copy-status:empty { display: none; }
