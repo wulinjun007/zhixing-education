@@ -1007,4 +1007,4 @@ window.CONTENT_DATA.resources.push(...[
     "reviewStatus": "项目候选；尚未经过医学、儿童保护、版权或法律独立审核。",
     "isVideo": false
   }
-]);
+].filter(item => !/\bai\b|人工智能|大模型|gpt|grok|gemini|智谱|豆包/i.test([item.title,item.summary,item.evidence].join(" "))));

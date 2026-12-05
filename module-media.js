@@ -18,10 +18,25 @@
   const assets=window.CONTENT_DATA;
   function setLabel(node,index) {
     const en=locale()==='en';
-    node.setAttribute('aria-label',en ? `AI-generated scene: ${scenes[index][1]}. Illustrative only.` : `AI 绘制的情境示意：${scenes[index][0]}。`);
+    node.setAttribute('aria-label',en ? `Illustrative scene: ${scenes[index][1]}.` : `情境示意：${scenes[index][0]}。`);
     node.lang=en?'en':'zh-Hans';
     const caption=node.parentElement?.querySelector('.module-media-caption');
-    if(caption){caption.textContent=en?'AI-generated scene · illustrative only':'AI 绘制 · 情境示意';caption.lang=en?'en':'zh-Hans';}
+    if(caption){caption.textContent=en?'Illustrative scene':'情境示意';caption.lang=en?'en':'zh-Hans';}
+  }
+  const scenePhoto={0:'family',1:'friends',3:'period',4:'consultation',6:'classroom',7:'accessible'};
+  const sensitive = item => /性侵|侵害|暴力|骚扰|感染|艾滋|梅毒|疾病|避孕|怀孕|安全套|性行为|裸照|勒索|abuse|violence|infection|disease|pregnan|contracep|condom|hiv/i.test([item?.title,item?.summary].join(' '));
+  const photoAltEn={family:'A parent and child talking at home',friends:'Friends talking together',accessible:'Friends spending time together',period:'Period supplies',consultation:'A healthcare professional and a visitor talking',classroom:'A puberty education lesson in Uganda'};
+  function photo(index, inButton=false) {
+    const media=window.LEARNING_PHOTOS?.[scenePhoto[index]];
+    if(!media)return inButton?comicInButton(index):comic(index);
+    const wrap=document.createElement(inButton?'span':'figure');wrap.className=inButton?'audience-media':'module-media';
+    const img=document.createElement('img');img.className='module-media-photo';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt=locale()==='en'?(photoAltEn[scenePhoto[index]]||media.alt):media.alt; img.dataset.photoKey=scenePhoto[index];
+    img.onerror=()=>{img.hidden=true;const fallback=document.createElement('span');fallback.className='module-media-failed';fallback.textContent='图片暂时无法加载';wrap.prepend(fallback);};
+    img.src=media.url;wrap.append(img);
+    const caption=document.createElement(inButton?'span':'figcaption');caption.className='module-media-caption';
+    if(inButton)caption.textContent=locale()==='en'?'Illustrative photo':'情境照片';
+    else { caption.append(document.createTextNode(locale()==='en'?'Illustrative photo · ':'情境照片 · '));const link=document.createElement('a');link.href='photo-credits.html';link.textContent=locale()==='en'?'Image credits':'图片来源';caption.append(link); }
+    wrap.append(caption);return wrap;
   }
   function comic(index) {
     const fig=document.createElement('figure');fig.className='module-media';
@@ -77,7 +92,7 @@
   }
   function mountStages(){
     const card=document.querySelector('#age-framework-content .age-framework-card');
-    if(card && !card.dataset.moduleMedia){const index=stageScene[window.AGE_STAGE?.get()] ?? 7;card.dataset.moduleMedia='true';card.prepend(comic(index));}
+    if(card && !card.dataset.moduleMedia){const index=stageScene[window.AGE_STAGE?.get()] ?? 7;card.dataset.moduleMedia='true';card.prepend(photo(index));}
   }
   function mountAudiences(){
     const nodes=document.querySelectorAll('#audience-grid .audience-card');
@@ -86,7 +101,7 @@
       const name=card.querySelector('.card-title')?.textContent;
       const audience=(assets?.audiences||[]).find(x=>x.label===name);
       const index=audienceScene[audience?.id] ?? 7;
-      card.dataset.moduleMedia='true';card.prepend(comicInButton(index));
+      card.dataset.moduleMedia='true';card.prepend(photo(index,true));
     });
   }
   function mountResults(){
@@ -95,7 +110,7 @@
       const item=entryFor(card), index=inferScene(item,card);
       // Never add a detailed anatomical diagram outside the adult stage.
       const canUseDiagram=window.AGE_STAGE?.get()==='adult' && item?.illustration?.url && item.illustration.sourceUrl && item.illustration.licenseUrl;
-      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):comic(index));
+      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):(sensitive(item)?comic(index):photo(index)));
     });
   }
   function mountArticles(){
@@ -103,12 +118,14 @@
       if(card.dataset.moduleMedia)return;
       const item=entryFor(card), index=inferScene(item,card);
       const canUseDiagram=window.AGE_STAGE?.get()==='adult' && item?.illustration?.url && item.illustration.sourceUrl && item.illustration.licenseUrl;
-      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):comic(index));
+      card.dataset.moduleMedia='true';card.prepend(canUseDiagram?realIllustration(item):(sensitive(item)?comic(index):photo(index)));
     });
   }
   const mount=()=>{mountStages();mountAudiences();mountResults();mountArticles();};
   function refreshLabels(){
     document.querySelectorAll('.module-media-picture[data-scene]').forEach(node=>setLabel(node,Number(node.dataset.scene)));
+    document.querySelectorAll('.module-media-photo[data-photo-key]').forEach(img=>{const media=window.LEARNING_PHOTOS?.[img.dataset.photoKey];if(media)img.alt=locale()==='en'?(photoAltEn[img.dataset.photoKey]||media.alt):media.alt;});
+    document.querySelectorAll('.module-media-caption').forEach(c=>{if(c.parentElement?.querySelector('.module-media-photo')){const link=c.querySelector('a');if(link){c.firstChild.textContent=locale()==='en'?'Illustrative photo · ':'情境照片 · ';link.textContent=locale()==='en'?'Image credits':'图片来源';}else c.textContent=locale()==='en'?'Illustrative photo':'情境照片';}});
     document.querySelectorAll('.module-media-anatomy img[data-article-id]').forEach(img=>{
       const item=(assets?.articles||[]).find(x=>x.id===img.dataset.articleId);
       if(item)img.alt=(locale()==='en'&&window.ANATOMY_EN?.[item.id]?.illustration?.alt)||item.illustration.alt;
