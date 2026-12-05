@@ -23,7 +23,7 @@
     high:['online-pressure','consent-dialogue','protect-pregnancy-sti','urgent-care'],
     adult:['consent-dialogue','protect-pregnancy-sti','urgent-care','adult-communication','adult-health-options','accessible-support','adult-condom-steps','adult-first-intimacy']
   };
-  let current = '';
+  let current = 'preschool';
   const listeners = [];
   const byId = id => document.getElementById(id);
   function match(item, kind) {
@@ -42,7 +42,7 @@
   }
   function applySections() {
     const selected = Boolean(current);
-    const videosAllowed = current === 'educator';
+    const videosAllowed = ['adult','educator'].includes(current);
     const resourcesAllowed = current === 'educator' || current === 'adult';
     const hasPoint=['guide-consent','guide-puberty','guide-help'].some(allowsPoint);
     const media=byId('media'); if(media)media.hidden=!videosAllowed&&!hasPoint;
@@ -80,7 +80,7 @@
     get:()=>current,
     allowsArticle:item=>match(item,'article'),
     allowsLesson:item=>match(item,'lesson'),
-    allowsVideo:()=>current==='educator',
+    allowsVideo:()=>['adult','educator'].includes(current),
     allowsResource:()=>current==='adult'||current==='educator',
     allowsPoint,
     onChange:fn=>listeners.push(fn),
@@ -92,7 +92,7 @@
   window.AGE_STAGE = api;
   const selector=byId('stage-select');
   if (selector) {
-    selector.value='';
+    selector.value='preschool';
     selector.addEventListener('change',()=>api.set(selector.value));
   }
   applySections(); report();
