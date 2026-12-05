@@ -127,6 +127,13 @@
         {src:'assets/anatomy/position-face-to-face.jpg',alt:'面对面站立简化示意',caption:'面对面站立简化示意。强调双方自愿与沟通。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-kneeling.jpg',alt:'跪姿简化示意',caption:'跪姿简化示意。仅供理解，不代表推荐。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-grid.jpg',alt:'多种姿势简化图标示意',caption:'多种简化图标示意。图为教育抽象，不鼓励模仿任何具体姿势。重点始终是自愿、安全与责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-grid-yellow.jpg',alt:'黄色图标姿势示意网格',caption:'黄色图标风格多种姿势简化示意。仅供成人参考，不鼓励模仿。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-side-2.jpg',alt:'侧卧位手绘示意二',caption:'侧卧位另一种手绘简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-standing-2.jpg',alt:'站立位手绘示意二',caption:'站立位另一种手绘简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-kneeling-2.jpg',alt:'跪姿手绘示意二',caption:'跪姿另一种手绘简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-sitting-face.jpg',alt:'面对面坐姿示意',caption:'面对面坐姿简化示意。强调沟通与自愿。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-sitting-beside.jpg',alt:'坐姿陪伴示意',caption:'坐姿陪伴简化示意。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
         {src:'assets/anatomy/position-side-abstract.jpg',alt:'侧卧亲密抽象手绘',caption:'更抽象的侧卧示意，强调亲密接触需要责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-above-abstract.jpg',alt:'上方亲密抽象手绘',caption:'抽象示意，不代表具体姿势推荐。发生性行为前请认真考虑后果。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
       ],
