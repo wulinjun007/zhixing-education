@@ -1,4 +1,4 @@
-/* 本地统一检索：只有明确标记适用读者的内容才参与分龄结果。 */
+/* 本地统一检索：按内容类型浏览课程、视频和科普内容。 */
 (() => {
   'use strict';
   const data = window.CONTENT_DATA;
@@ -27,9 +27,9 @@
   const audienceLabels = new Map(arr(data.audiences).map(a => [a.id, a.label]));
   const topicLabels = new Map(arr(data.topics).map(t => [t.id, t.label]));
   const media = [
-    { type: '知识要点', id: 'guide-consent', title: '同意与停止', summary: '先询问、倾听，出现犹豫时暂停，尊重随时停止。', audiences: ['teen12','teen15','adult','educator','access'], topic: 'relationships', keywords: '边界 同意 自愿 拒绝 沟通 停止 询问', reviewStatus: '知识要点，内容待专业审核', destination: '#media' },
-    { type: '知识要点', id: 'guide-puberty', title: '认识青春期', summary: '了解身体变化、月经和遗精，知道每个人的成长节奏不同。', audiences: ['child9','teen12','teen15','educator'], topic: 'body', keywords: '发育 变化 月经 来例假 梦遗 遗精 生理', reviewStatus: '知识要点，内容待专业审核', destination: '#media' },
-    { type: '知识要点', id: 'guide-help', title: '风险后及时求助', summary: '先到安全地点，尽快接受医疗评估，并寻找可信赖的人支持。', audiences: ['teen15','adult','educator','access'], topic: 'safety', keywords: '求助 怀孕 避孕 侵害 HIV 阻断药 pep 暴露 伤害', reviewStatus: '知识要点，内容待专业审核', destination: '#media' },
+    { type: '知识要点', id: 'guide-consent', title: '同意与停止', summary: '先询问、倾听，出现犹豫时暂停，尊重随时停止。', audiences: ['teen12','teen15','adult','educator','access'], topic: 'relationships', keywords: '边界 同意 自愿 拒绝 沟通 停止 询问', reviewStatus: '知识要点，内容待专业审核', destination: '#read/prior-consent' },
+    { type: '知识要点', id: 'guide-puberty', title: '认识青春期', summary: '了解身体变化、月经和遗精，知道每个人的成长节奏不同。', audiences: ['child9','teen12','teen15','educator'], topic: 'body', keywords: '发育 变化 月经 来例假 梦遗 遗精 生理', reviewStatus: '知识要点，内容待专业审核', destination: '#read/prior-puberty' },
+    { type: '知识要点', id: 'guide-help', title: '风险后及时求助', summary: '先到安全地点，尽快接受医疗评估，并寻找可信赖的人支持。', audiences: ['teen15','adult','educator','access'], topic: 'safety', keywords: '求助 怀孕 避孕 侵害 HIV 阻断药 pep 暴露 伤害', reviewStatus: '知识要点，内容待专业审核', destination: '#help' },
     { type: '视频', id: 'video-wet-dream', title: '青春期身体变化：梦遗', summary: 'AMAZE 中文动画，梦遗与青春期身体变化。', audiences: ['teen12','teen15','educator'], topic: 'body', keywords: '遗精 梦遗 发育 青春期', reviewStatus: '视频候选，未完整审看，适龄及授权待核', destination: '#media' },
     { type: '视频', id: 'video-period-products', title: '月经用品怎么认识', summary: 'AMAZE 中文动画，介绍月经用品。', audiences: ['teen12','teen15','educator'], topic: 'body', keywords: '月经 来例假 卫生巾 卫生棉条 月经杯', reviewStatus: '视频候选，未完整审看，适龄及授权待核', destination: '#media' },
     { type: '视频', id: 'video-consent', title: '认识性同意', summary: 'AMAZE 中文动画，认识同意和相互尊重。', audiences: ['teen12','teen15','educator'], topic: 'relationships', keywords: '同意 关系 拒绝 沟通 边界', reviewStatus: '视频候选，未完整审看，适龄及授权待核', destination: '#media' },
@@ -38,9 +38,6 @@
   // Use existing media cards as anchors without starting their players.
   if (typeof document.querySelector === 'function') {
     const targets = [
-      ['guide-consent','[data-guide="consent"]','figure'],
-      ['guide-puberty','[data-guide="puberty"]','figure'],
-      ['guide-help','[data-guide="help"]','figure'],
       ['video-wet-dream','details[data-video-id="BV1H54y1V7h1"][data-page="4"]','.media-card'],
       ['video-period-products','details[data-video-id="BV1H54y1V7h1"][data-page="8"]','.media-card'],
       ['video-consent','details[data-video-id="BV1H54y1V7h1"][data-page="17"]','.media-card'],
@@ -79,6 +76,27 @@
   function card(entry) {
     const card = el('article','unified-card');
     card.lang = 'zh-Hans';
+    if (entry.type === '视频') {
+      // Avoid treating a generic learning photo as a frame from this video.
+      // An absent or inaccessible platform frame gets an explicit text placeholder.
+      card.dataset.moduleMedia = 'true';
+      const cover = el('a', 'unified-video-preview');
+      cover.href = entry.destination;
+      cover.setAttribute('aria-label', `观看视频：${entry.title}`);
+      const placeholder = el('span', 'unified-video-placeholder', '视频');
+      cover.append(placeholder);
+      if (typeof entry.thumbnail === 'string' && entry.thumbnail) {
+        const img = el('img', 'unified-video-image');
+        img.alt = `${entry.title}的视频首帧`;
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('load', () => { placeholder.hidden = true; });
+        img.addEventListener('error', () => { img.hidden = true; placeholder.hidden = false; });
+        img.src = entry.thumbnail;
+        cover.prepend(img);
+      }
+      card.append(cover);
+    }
     const english = window.ZHIXING_I18N?.getLocale?.() === 'en' && entry.type === '文章' ? window.ANATOMY_EN?.[entry.id] : null;
     const meta = el('p','unified-meta', english ? 'Article · Body' : `${entry.type} · ${topicLabels.get(entry.topic) || '学习内容'}`);
     const title = el('h3','unified-title');
@@ -121,16 +139,12 @@
   let limit = batchSize;
   function render() {
     const query = refs.query.value.trim().toLocaleLowerCase();
-    const audience = refs.audience.value;
+    const contentType = refs.audience.value;
     const terms = query ? searchTerms(query) : [];
     const found = entries.filter(entry => {
-      const stage = window.AGE_STAGE;
-      if (!stage?.get()) return false;
-      if (entry.type === '文章' && !stage.allowsArticle(entry)) return false;
-      if (entry.type === '课程' && !stage.allowsLesson(entry)) return false;
-      if (entry.type === '知识要点' && !stage.allowsPoint(entry.id)) return false;
-      if (entry.type === '视频' && !stage.allowsVideo()) return false;
-      if (audience && !entry.audiences.includes(audience)) return false;
+      if (contentType === 'course' && entry.type !== '课程') return false;
+      if (contentType === 'video' && entry.type !== '视频') return false;
+      if (contentType === 'knowledge' && !['文章','知识要点'].includes(entry.type)) return false;
       // Index translated anatomy text alongside the original in both interface languages.
       const translation = entry.type === '文章' ? window.ANATOMY_EN?.[entry.id] : null;
       const translatedText = translation ? [translation.title,translation.summary,translation.question,...arr(translation.sections).map(section => `${section.heading || ''} ${section.body || ''}`)].join(' ') : '';
@@ -143,12 +157,10 @@
     refs.empty.hidden = found.length > 0;
     refs.more.hidden = found.length <= limit;
   }
-  const first = el('option','','所有读者');
-  first.value = '';
-  refs.audience.replaceChildren(first);
-  arr(data.audiences).forEach(a => {
-    const option = el('option','',a.label);
-    option.value = a.id;
+  refs.audience.replaceChildren();
+  [['','全部内容'],['course','课程'],['video','科普视频'],['knowledge','科普文章与知识']].forEach(([value,label]) => {
+    const option = el('option','',label);
+    option.value = value;
     refs.audience.append(option);
   });
   window.AGE_STAGE?.onChange(() => { refs.audience.value=''; limit=batchSize; render(); });

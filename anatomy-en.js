@@ -3,7 +3,7 @@
   'use strict';
   const common = {
     readingTime:'About 5 minutes',
-    ageNote:'Shown only in the adult learning stage. Bodies and health needs vary; consult a qualified healthcare professional about personal concerns.',
+    ageNote:'For adult readers. Bodies and health needs vary; consult a qualified healthcare professional about personal concerns.',
     reviewer:'Not yet independently reviewed by a professional',
     reviewStatus:'Editorial draft; independent medical, educational, child-protection and legal review has not yet been completed.'
   };

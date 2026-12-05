@@ -23,22 +23,20 @@
     high:['online-pressure','consent-dialogue','protect-pregnancy-sti','urgent-care'],
     adult:['consent-dialogue','protect-pregnancy-sti','urgent-care','adult-communication','adult-health-options','accessible-support','adult-condom-steps','adult-first-intimacy']
   };
-  let current = 'preschool';
+  // The public library no longer requires choosing a learning stage.
+  // Keep the legacy API so existing modules can render their material.
+  let current = 'adult';
   const listeners = [];
   const byId = id => document.getElementById(id);
   function match(item, kind) {
-    if (!current || !item) return false;
-    if (Array.isArray(item.stageIds)) return item.stageIds.includes(current);
-    if (current === 'educator') return kind === 'article' || kind === 'lesson';
-    const ids = kind === 'article' ? articleIds[current] : kind === 'lesson' ? lessonIds[current] : [];
-    return (ids || []).includes(item.id);
+    return Boolean(item && (kind === 'article' || kind === 'lesson'));
   }
   function report() {
     const status = byId('stage-status');
     if (status) status.textContent = current ? `当前学习阶段：${definitions.find(x=>x.id===current).label}。此筛选不验证年龄；内容尚待专业审核。` : '请选择学习阶段；紧急求助始终可用。此筛选不验证年龄。';
   }
   function allowsPoint(id) {
-    return current === 'educator' || (id==='guide-consent' && ['middle','high','adult'].includes(current)) || (id==='guide-puberty' && ['primary','middle','high'].includes(current)) || (id==='guide-help' && ['high','adult'].includes(current));
+    return ['guide-consent','guide-puberty','guide-help'].includes(id);
   }
   function applySections() {
     const selected = Boolean(current);
@@ -80,19 +78,19 @@
     get:()=>current,
     allowsArticle:item=>match(item,'article'),
     allowsLesson:item=>match(item,'lesson'),
-    allowsVideo:()=>['adult','educator'].includes(current),
-    allowsResource:()=>current==='adult'||current==='educator',
+    allowsVideo:()=>true,
+    allowsResource:()=>true,
     allowsPoint,
     onChange:fn=>listeners.push(fn),
     set(value) {
-      current=definitions.some(x=>x.id===value)?value:'';
+      current='adult';
       applySections(); report(); listeners.forEach(fn=>fn(current));
     }
   };
   window.AGE_STAGE = api;
   const selector=byId('stage-select');
   if (selector) {
-    selector.value='preschool';
+    selector.value='adult';
     selector.addEventListener('change',()=>api.set(selector.value));
   }
   applySections(); report();

@@ -212,7 +212,7 @@
     const origin = window.ZHIXING_TOPIC_ORIGIN;
     const fromTopic = origin?.articleId === originalArticle.id && origin.stage === window.AGE_STAGE?.get() && /^#topic\/[a-z-]+$/.test(origin.hash || '');
     const back = node('a', 'article-return', fromTopic ? (isEnglish ? '← Back to topic' : '← 返回专题') : (isEnglish ? '← Back to the library' : '← 返回知识库'));
-    back.href = fromTopic ? origin.hash : '#library';
+    back.href = fromTopic ? origin.hash : '#knowledge';
     const meta = node('p', 'article-meta', [isEnglish && article.topic === 'body' ? 'Body' : labelFor(data.topics || [], article.topic), article.readingTime].filter(Boolean).join(' · '));
     const h1 = node('h1', 'article-title', article.title);
     h1.tabIndex = -1;
@@ -224,10 +224,10 @@
       missing.lang = 'en'; container.insertBefore(missing, h1);
     }
     if (article.question) container.append(node('p', 'article-question', `${isEnglish ? 'You may be wondering: ' : '你可能想问：'}${article.question}`));
-    if (article.ageNote) container.append(node('p', 'article-age', article.ageNote));
+    if (article.ageNote) container.append(node('p', 'article-age', article.ageNote.replace('仅在成人阶段显示。', '适合成人阅读。')));
     const reviewer = typeof article.reviewer === 'string' && article.reviewer.trim() ? article.reviewer : '暂无，待审核';
     const updated = typeof article.updatedAt === 'string' && article.updatedAt.trim() ? article.updatedAt : '未记录';
-    container.append(notice, node('p', 'article-reviewer', `${isEnglish ? 'Independent reviewer: ' : '独立专业审核者：'}${reviewer}`), node('p', 'article-updated', `${isEnglish ? 'Last updated: ' : '内容更新时间：'}${updated}`));
+    // Keep review information available next to the references, without interrupting reading.
     // Illustrations are explicitly limited to the adult learning stage.
     if (window.AGE_STAGE?.get() === 'adult' && article.illustration) {
       const media = article.illustration;
@@ -295,7 +295,11 @@
       });
       sources.append(list);
     } else sources.append(node('p', '', isEnglish ? 'References have not yet been added.' : '本篇来源待补充。'));
-    container.append(sources, node('p', 'article-review-footer', isEnglish ? 'Educational information; not independently reviewed for medical, child protection or legal accuracy. It does not replace professional advice.' : '本内容为科普资料，未经独立医学、儿童保护与法律审签，不代替专业建议。'));
+    const reviewDetails = node('details', 'article-review-details');
+    reviewDetails.append(node('summary', '', isEnglish ? 'Review and update information' : '审核与更新时间'), notice,
+      node('p', 'article-reviewer', `${isEnglish ? 'Independent reviewer: ' : '独立专业审核者：'}${reviewer}`),
+      node('p', 'article-updated', `${isEnglish ? 'Last updated: ' : '内容更新时间：'}${updated}`));
+    container.append(sources, reviewDetails, node('p', 'article-review-footer', isEnglish ? 'Educational information; not independently reviewed for medical, child protection or legal accuracy. It does not replace professional advice.' : '本内容为科普资料，未经独立医学、儿童保护与法律审签，不代替专业建议。'));
     refs.article.append(container);
     if (!preservePosition) { window.scrollTo(0, 0); h1.focus({ preventScroll: true }); }
   }
@@ -323,7 +327,7 @@
       refs.article.hidden = false;
       refs.article.replaceChildren(node('h1', 'article-title', '没有找到这篇内容'));
       const back = node('a', 'article-return', '返回知识库');
-      back.href = '#library';
+      back.href = '#knowledge';
       refs.article.append(back);
       return;
     }

@@ -53,31 +53,67 @@
   };
   const stageLabel={preschool:'学前阶段（3–6 岁照护者）',primary:'小学阶段',middle:'初中阶段',high:'高中阶段',adult:'成人',educator:'家长与教育者'};
   const stageEnglish={preschool:'Preschool with a caregiver',primary:'Primary school',middle:'Middle school',high:'High school',adult:'Adults',educator:'Parents and educators'};
-  function render() {
-    const stage=window.AGE_STAGE.get();
-    const en=window.ZHIXING_I18N?.getLocale?.()==='en';
-    document.getElementById('directory-title').textContent=en?'Start by knowing yourself':'从认识自己开始';
-    document.getElementById('directory-description').textContent=en?'Explore bodies, relationships and growing up with clear, considerate guidance.':'以清楚、温和的方式，了解身体、关系与成长。';
-    document.getElementById('directory-credit-text').textContent=en?'Illustrative photos of everyday scenes and supplies · ':'图片为日常场景或用品示意 · ';
-    document.getElementById('directory-credit-link').textContent=en?'Image sources and licenses':'图片来源与许可';
-    list.setAttribute('aria-label',en?'Topics by learning stage':'分龄主题目录');
-    stageStatus.textContent=en ? `Showing topics for: ${stageEnglish[stage] || 'this stage'}. Change the stage at any time.` : `正在展示：${stageLabel[stage] || '当前阶段'}适合的内容。可随时切换学习阶段。`;
-    stageStatus.lang=en?'en':'zh-Hans';
-    list.replaceChildren();
-    items.filter(item=>item.stages.includes(stage)).forEach(item=>{
-      const link=document.createElement('a');link.className='directory-card';link.href=item.href||`#topic/${item.id}`;
-      const image=document.createElement('img');image.dataset.photoSubject=item.image;image.src=assets[item.image];image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
-      image.addEventListener('error',()=>{image.hidden=true;},{once:true});
-      const text=document.createElement('span');text.className='directory-card-text';
-      const isPreschoolPrivacy=stage==='preschool' && item.query==='隐私';
-      const zh=isPreschoolPrivacy?'隐私与安全':item.zh, english=isPreschoolPrivacy?'Privacy and Safety':item.en;
-      const title=document.createElement('strong');title.textContent=en?english:zh;
-      const subtitle=document.createElement('small');subtitle.textContent=en?zh:english;subtitle.lang=en?'zh-Hans':'en';
-      const arrow=document.createElement('span');arrow.className='directory-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
-      text.append(title,subtitle);link.append(image,text,arrow);
-      list.append(link);
-    });
+  const featured = document.createElement('div');
+  featured.className = 'home-featured-learning';
+  list.before(featured);
+  function learningCard(item, kind) {
+    const link=document.createElement('a'); link.className='learning-card learning-card-'+kind; link.href=item.href;
+    const image=document.createElement('img'); image.src=item.image; image.alt=''; image.loading='lazy'; image.decoding='async'; image.referrerPolicy='no-referrer';
+    image.addEventListener('error',()=>{image.hidden=true;},{once:true});
+    const visual=document.createElement('span'); visual.className='learning-card-visual'; visual.append(image);
+    if(kind==='video') { const play=document.createElement('span'); play.className='learning-play'; play.setAttribute('aria-hidden','true'); play.textContent='▶'; visual.append(play); }
+    const body=document.createElement('span'); body.className='learning-card-body';
+    const meta=document.createElement('span'); meta.className='learning-card-meta'; meta.textContent=item.meta;
+    const title=document.createElement('strong'); title.textContent=item.title;
+    const desc=document.createElement('span'); desc.className='learning-card-description'; desc.textContent=item.summary;
+    body.append(meta,title,desc); link.append(visual,body); return link;
   }
+  function featuredGroup(title, more, href, entries, kind) {
+    if(!entries.length) return;
+    const section=document.createElement('section'); section.className='learning-group';
+    const top=document.createElement('div'); top.className='learning-group-heading';
+    const heading=document.createElement('h2'); heading.textContent=title;
+    const allLink=document.createElement('a'); allLink.href=href; allLink.textContent=more+' →';
+    top.append(heading,allLink);
+    const cards=document.createElement('div'); cards.className='learning-grid';
+    entries.forEach(item=>cards.append(learningCard(item,kind))); section.append(top,cards); featured.append(section);
+  }
+  function render() {
+    const en=window.ZHIXING_I18N?.getLocale?.()==='en';
+    document.getElementById('directory-title').textContent=en?'Learn about bodies and relationships':'从认识自己开始';
+    document.getElementById('directory-description').textContent=en?'Choose a lesson, watch a video, or explore a question.':'选一节课、看一个视频，或者从你关心的问题开始。';
+    document.querySelector('.directory-kicker').hidden=true;
+    stageStatus.hidden=true;
+    document.getElementById('directory-credit-text').textContent=en?'Image credits · ':'图片来源 · ';
+    document.getElementById('directory-credit-link').textContent=en?'Sources and licenses':'查看作者与许可';
+    list.setAttribute('aria-label',en?'Explore topics':'按主题浏览');
+    featured.replaceChildren();
+    const lessons=window.TEACHING_LESSONS||[];
+    const articles=window.CONTENT_DATA?.articles||[];
+    const selectedLessons=[['adult-first-intimacy',assets.friends],['consent-dialogue',assets.family],['care-respect',assets.mother]].map(([id,image])=>{
+      const item=lessons.find(x=>x.id===id); return item && {href:`#lesson-${encodeURIComponent(item.id)}`,image,meta:item.duration||'课程',title:item.title,summary:item.summary||''};
+    }).filter(Boolean);
+    const videos=[
+      {href:'#video-BV11w41127ir',image:'https://i2.hdslb.com/bfs/storyff/n230922a23byizj947s31i1twmb1xo2h_firsti.jpg',meta:'你我伙伴 · 科普视频',title:'月经的应对',summary:'了解月经期间可以如何照顾自己。'},
+      {href:'#video-BV1eN411J7Q9',image:'https://i2.hdslb.com/bfs/storyff/n230922a21uke7ez4g43hb36quchky5x_firsti.jpg',meta:'你我伙伴 · 科普视频',title:'怎么选择适合自己的避孕方法',summary:'认识不同的避孕选择。'},
+      {href:'#video-BV1p8411c75r',image:'https://i0.hdslb.com/bfs/storyff/n230306a23sw8r43709ckh3w28cc2fsz_firsti.jpg',meta:'女童保护 · 科普视频',title:'认识身体和隐私部位',summary:'和孩子一起认识身体与隐私。'}
+    ];
+    const selectedArticles=[['adult-anatomy-internal-female','assets/anatomy/female-reproductive-blausen-zh.png'],['adult-anatomy-internal-male','assets/anatomy/Human_male_reproductive_system_zh.svg'],['guide-period-pain-heavy',assets.period]].map(([id,image])=>{
+      const item=articles.find(x=>x.id===id); return item && {href:`#read/${encodeURIComponent(item.id)}`,image,meta:en?'Article':'科普文章',title:item.title,summary:item.summary||item.question||''};
+    }).filter(Boolean);
+    featuredGroup(en?'Lessons':'精选课程',en?'All lessons':'全部课程','#teaching',selectedLessons,'lesson');
+    featuredGroup(en?'Videos':'科普视频',en?'All videos':'全部视频','#media',videos,'video');
+    featuredGroup(en?'Explore':'认识身体',en?'View all content':'查看全部内容','#knowledge',selectedArticles,'article');
+    list.replaceChildren();
+    const heading=document.createElement('h2'); heading.className='directory-topics-title'; heading.textContent=en?'Explore by topic':'按主题浏览'; list.append(heading);
+    const links=document.createElement('div'); links.className='directory-topic-links';
+    items.filter(item=>item.id).forEach(item=>{
+      const link=document.createElement('a'); link.className='directory-topic-link'; link.href=`#topic/${item.id}`; link.textContent=en?item.en:item.zh; links.append(link);
+    });
+    list.append(links);
+    const old=document.getElementById('original-home'); if(old) old.hidden=location.hash!=='#original-home';
+  }
+  window.addEventListener('hashchange',()=>{ const old=document.getElementById('original-home'); if(old) old.hidden=location.hash!=='#original-home'; });
   const topicView=document.getElementById('topic-view');
   const home=document.getElementById('home-page');
   const articleView=document.getElementById('article-view');
@@ -91,7 +127,7 @@
   ];
   function articleCard(entry) {
     const card=make('article','topic-entry');
-    if(window.AGE_STAGE.get()==='adult' && entry.illustration?.url){
+    if(entry.illustration?.url){
       const image=make('img','topic-entry-image'); image.src=entry.illustration.url; image.alt=entry.illustration.alt; image.loading='lazy';
       image.addEventListener('error',()=>{image.hidden=true;},{once:true});card.append(image);
     }
@@ -99,7 +135,7 @@
     const title=make('h3','topic-entry-title');const link=make('a','',entry.title);link.href=`#read/${encodeURIComponent(entry.id)}`;
     link.addEventListener('click',()=>{window.ZHIXING_TOPIC_ORIGIN={hash:location.hash,articleId:entry.id,stage:window.AGE_STAGE.get()};});title.append(link);
     text.append(eyebrow,title,make('p','topic-entry-summary',entry.summary||entry.question||''));
-    if(entry.illustration?.url && window.AGE_STAGE.get()==='adult'){
+    if(entry.illustration?.url){
       const credit=make('a','topic-entry-credit','图片来源与许可 ↗');credit.href=entry.illustration.sourceUrl;credit.target='_blank';credit.rel='noopener noreferrer';text.append(credit);
     }
     card.append(text);return card;
@@ -113,23 +149,13 @@
   function addGroup(container,title,entries,renderer){if(!entries.length)return;const section=make('section','topic-group');section.append(make('h2','topic-group-title',title));const grid=make('div','topic-entry-grid');entries.forEach(entry=>grid.append(renderer(entry)));section.append(grid);container.append(section);}
   function renderTopic(){
     if(!location.hash.startsWith('#topic/')){topicView.hidden=true;if(!location.hash.startsWith('#read/'))window.ZHIXING_TOPIC_ORIGIN=null;return;}
-    const id=decodeURIComponent(location.hash.slice(7));const stage=window.AGE_STAGE.get();const topic=items.find(x=>x.id===id && x.stages.includes(stage));
+    const id=decodeURIComponent(location.hash.slice(7));const topic=items.find(x=>x.id===id);
     home.hidden=true;articleView.hidden=true;topicView.hidden=false;topicView.replaceChildren();
     const content=make('div','topic-inner');const back=make('a','topic-back','← 返回首页');back.href='#home';content.append(back);
-    if(!topic){content.append(make('h1','topic-heading','该专题不属于当前学习阶段'),make('p','topic-intro','请在侧边栏切换阶段，或返回首页浏览当前阶段的内容。'));topicView.append(content);return;}
-    const name=stage==='preschool' && id==='privacy'?'隐私与安全':topic.zh;
+    if(!topic){content.append(make('h1','topic-heading','没有找到这个专题'),make('p','topic-intro','返回首页浏览其他主题。'));topicView.append(content);return;}
+    const name=topic.zh;
     const banner=make('div','topic-hero');const image=make('img','topic-hero-image');image.src=assets[topic.image];image.alt='';image.addEventListener('error',()=>{image.hidden=true;},{once:true});
     const titleBox=make('div','topic-hero-text');titleBox.append(make('p','topic-hero-kicker',topic.en),make('h1','topic-heading',name));banner.append(image,titleBox);content.append(banner);
-    content.append(make('p','topic-intro',`当前阶段：${stageLabel[stage]}。下面只列出当前阶段可阅读的内容，可在侧边栏随时切换。`));
-    if(id==='body' && stage!=='adult'){
-      const en=window.ZHIXING_I18N?.getLocale?.()==='en';
-      const switcher=make('div','topic-adult-switch');switcher.lang=en?'en':'zh-Hans';
-      const button=make('button','topic-adult-button',en?'Explore adult body and reproductive anatomy':'查看成人身体与生殖系统');button.type='button';
-      button.addEventListener('click',()=>{const selector=document.getElementById('stage-select');if(selector){selector.value='adult';selector.dispatchEvent(new Event('change',{bubbles:true}));}});
-      switcher.append(button,make('p','topic-adult-explanation',en?'Changes the content filter to the adult stage. This does not verify age.':'点击后切换到成人学习阶段；这只是内容筛选，不会验证年龄。'));content.append(switcher);
-    }
-    content.append(make('p','topic-review','内容为编辑初稿，尚未经过独立医学、教育及儿童保护专业审核。'));
-    if(id==='body' && stage==='adult'){const source=make('p','topic-reference');const a=make('a','', '参考专题：KnowSex 人类生殖系统 ↗');a.href='https://knowsex.net/main/human-reproductive-system/';a.target='_blank';a.rel='noopener noreferrer';source.append(a,document.createTextNode('（外部网站，含裸露解剖图片）'));content.append(source);}
     const available=(data?.articles||[]).filter(entry=>window.AGE_STAGE.allowsArticle(entry));
     const lessons=(window.TEACHING_LESSONS||[]).filter(entry=>window.AGE_STAGE.allowsLesson(entry));
     if(id==='body'){
@@ -148,7 +174,7 @@
       const relatedLessons=lessons.filter(entry=>matches(entry,mapping.lessons));
       addGroup(content,'相关文章',related,articleCard);
       addGroup(content,'相关课程',relatedLessons,lessonCard);
-      if(!related.length&&!relatedLessons.length)content.append(make('p','topic-empty','当前阶段的专题内容仍待补充；可以切换阶段或返回首页浏览其他主题。'));
+      if(!related.length&&!relatedLessons.length)content.append(make('p','topic-empty','这个专题的内容正在补充，可以返回首页浏览其他主题。'));
     }
     topicView.append(content);window.scrollTo(0,0);
   }

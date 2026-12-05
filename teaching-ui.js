@@ -83,7 +83,10 @@
       summaryText.append(link);
     }
     summaryText.append(make('span', 'teaching-description', lesson.summary));
-    const meta = make('span', 'teaching-meta', `${values(lesson.audiences).map(id => labelFor(audienceItems, id)).join('、')} · ${labelFor(topicItems, lesson.topic)} · ${lesson.duration || ''}`);
+    const metaParts = isDetail
+      ? [values(lesson.audiences).map(id => labelFor(audienceItems, id)).join('、'), labelFor(topicItems, lesson.topic), lesson.duration]
+      : [labelFor(topicItems, lesson.topic), lesson.duration];
+    const meta = make('span', 'teaching-meta', metaParts.filter(Boolean).join(' · '));
     summary.append(summaryText, meta);
     details.append(summary);
     const body = make('div', 'teaching-body');
@@ -161,9 +164,15 @@
     if (!window.AGE_STAGE?.allowsLesson(lesson)) return;
     detailView.append(card(lesson, true));
   }
-  initSelect(refs.audience, '所有学习对象', audienceItems);
-  initSelect(refs.topic, '所有主题', topicItems);
-  window.AGE_STAGE?.onChange(() => { refs.audience.value=''; refs.topic.value=''; render(); });
+  function updateFilterOptions() {
+    const available = lessons.filter(item => window.AGE_STAGE?.allowsLesson(item));
+    const audiences = new Set(available.flatMap(item => values(item.audiences)));
+    const topics = new Set(available.map(item => item.topic));
+    initSelect(refs.audience, '所有学习对象', audienceItems.filter(item => audiences.has(item.id)));
+    initSelect(refs.topic, '所有主题', topicItems.filter(item => topics.has(item.id)));
+  }
+  updateFilterOptions();
+  window.AGE_STAGE?.onChange(() => { updateFilterOptions(); render(); });
   refs.audience.addEventListener('change', render);
   refs.topic.addEventListener('change', render);
   window.addEventListener('hashchange', renderDetail);

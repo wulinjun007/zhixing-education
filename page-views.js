@@ -3,6 +3,10 @@
   'use strict';
   const home = document.getElementById('home-page');
   if (!home) return;
+  // Show the video catalog first; explanatory and older video material follows.
+  const videoCatalog = document.getElementById('source-videos');
+  const olderVideos = document.getElementById('media');
+  if (videoCatalog && olderVideos) home.insertBefore(videoCatalog, olderVideos);
   const children = Array.from(home.children);
   const sectionViews = {
     home: ['home', 'home-directory', 'original-home'],
@@ -29,11 +33,12 @@
     const hash = location.hash || '#home';
     if (hash.startsWith('#read/') || hash.startsWith('#topic/')) return {view:'detail',hash};
     if (hash.startsWith('#lesson-')) return {view:'teaching',hash,lesson:true};
-    if (hash.startsWith('#video-') || hash.startsWith('#media-')) return {view:'media',hash,deep:hash.slice(1)};
+    if (hash.startsWith('#video-')) return {view:'media',hash,video:true};
+    if (hash.startsWith('#media-')) return {view:'media',hash,deep:hash.slice(1)};
     const key = hash.slice(1);
     if (!key || key === 'home') return {view:'home',hash};
     if (key === 'original-home') return {view:'home',hash,deep:key};
-    if (key === 'audiences') return {view:'age',hash,deep:key};
+    if (key === 'audiences' || key === 'age-path') return {view:'knowledge',hash};
     if (key === 'source-videos') return {view:'media',hash,deep:key};
     for (const [view,ids] of Object.entries(sectionViews)) {
       if (ids.includes(key)) return {view,hash};
@@ -56,8 +61,8 @@
     const isNewRoute = current.hash !== lastRoute;
     for (const child of children) {
       const active = current.view !== 'detail' && (
-        sectionViews[current.view]?.includes(child.id) ||
-        (child === notice && current.view !== 'help' && !current.lesson) ||
+        (sectionViews[current.view]?.includes(child.id) && !(current.view === 'media' && child === olderVideos && !current.deep)) ||
+        (child === notice && current.view !== 'help' && !current.lesson && !current.video) ||
         (child === support && current.view === 'age') ||
         (child === unavailable && (current.view === 'media' || current.view === 'resources'))
       );

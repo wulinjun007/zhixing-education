@@ -1,0 +1,32 @@
+/* Let readers start with content, while keeping sources available in each detail. */
+main, .site-footer { margin-left: 0; }
+.av-header { background:#fff; border-bottom:1px solid #eee8e8; color:#292426; }
+.av-header .av-brand { color:#262124; }
+.av-header .av-brand span { color:#716a6e; }
+.av-header nav { color:#514a4d; }
+.av-header .av-help { background:#a74c70; color:#fff; }
+.av-header a:focus-visible { outline:3px solid #a74c70; outline-offset:4px; }
+.knowledge-section { color:#2f292c; }
+#knowledge { background:#faf9f7; }
+body:has(#knowledge[data-view-active]) { background:#faf9f7; }
+#knowledge .section-heading h2, #knowledge .unified-title, #knowledge .unified-title a { color:#30292d; }
+#knowledge .section-heading p, #knowledge .unified-summary, #knowledge .unified-meta,
+#knowledge .result-count { color:#61585c; }
+#knowledge .knowledge-controls { background:#f3efed; border:0; border-radius:4px; }
+#knowledge .knowledge-controls label { color:#51484d; }
+#knowledge .unified-card { background:#fff; border:0; border-bottom:1px solid #e9e1e0; border-radius:3px; }
+#knowledge .unified-status, #knowledge .unified-audience, #knowledge .unified-hint,
+#knowledge .knowledge-note { display:none; }
+#knowledge .more-button { color:#49373f; background:#f5eeef; border:1px solid #e4d5d9; }
+.article-review-details { margin-top:26px; color:#655b5d; font-size:13px; }
+.article-review-details summary { cursor:pointer; color:#765565; }
+.article-review-details .article-review { margin-top:12px; }
+/* The course list is browsable immediately; these remain in the DOM for existing links. */
+#teaching:not([data-lesson-detail]) .teaching-filters { display:none; }
+/* The first video section is a catalog; older guides remain available below it. */
+#media .knowledge-diagrams, #media .knowledge-diagrams-head, #media .media-intro { display:none; }
+@media (max-width:820px) { .av-header nav { gap:22px; } }
+body:has(#source-videos[data-view-active]) { background:#faf9f7; color:#30292c; }
+#source-videos { color:#30292c; }
+#source-videos .section-heading h2 { color:#30292c; }
+#source-videos .section-heading p, #source-videos .source-video-notice { color:#645c60; }

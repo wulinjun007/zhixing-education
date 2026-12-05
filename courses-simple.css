@@ -1,0 +1,33 @@
+/* 课程列表：先看可学内容；详情沿用暖色阅读版式。 */
+#teaching { background: #f7f4ef; color: #342f2e; }
+#teaching .section-index { color: #a25d74; }
+#teaching .section-heading h2 { color: #292627; }
+#teaching .section-heading > p, #teaching .teaching-intro { display: none; }
+#teaching .teaching-filters { max-width: 650px; margin-bottom: 12px; }
+#teaching .teaching-filters label { color: #59504e; }
+#teaching .teaching-filters select { border: 1px solid #d6ccc7; border-radius: 4px; background: #fff; color: #352d2c; }
+#teaching .result-count { margin: 8px 0 20px; color: #6d605d; }
+#teaching .teaching-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+#teaching .teaching-list .teaching-card { border: 0; border-bottom: 1px solid #e0d6d0; border-radius: 0; background: transparent; }
+#teaching .teaching-list .teaching-summary { padding: 0 0 22px; }
+#teaching .teaching-title { color: #302b2b; font-size: 19px; }
+#teaching .teaching-detail-link { color: inherit; text-decoration: none; }
+#teaching .teaching-detail-link:hover { color: #9e4d6a; }
+#teaching .teaching-detail-link:focus-visible, #teaching .teaching-filters select:focus-visible { outline: 2px solid #9e4d6a; outline-offset: 3px; }
+#teaching .teaching-description { margin-left: 0; color: #5c5350; }
+#teaching .teaching-meta { margin-left: 0; color: #796e69; }
+#teaching .teaching-list .teaching-summary::after { color: #a24e6a; }
+#teaching .teaching-notice { color: #756b67; font-size: 13px; }
+#teaching .teaching-notice a, #teaching .lesson-detail-back, #teaching .teaching-sources a { color: #894763; }
+#teaching .lesson-detail-view { background: #f7f4ef; }
+#teaching .lesson-detail-view .teaching-card { background: transparent; color: #342f2e; }
+#teaching .lesson-detail-view .teaching-summary { padding: 8px 0 24px; }
+#teaching .lesson-detail-view .teaching-body { padding: 0 0 40px; color: #3e3937; font-size: 16px; }
+#teaching .lesson-detail-view .teaching-body p, #teaching .lesson-detail-view .teaching-body h4 { color: #3e3937; }
+#teaching .lesson-detail-view .teaching-scenario { background: #eee8e2; border-color: #dfd3ca; }
+#teaching .lesson-detail-view .teaching-choice { background: #fff; color: #3e3937; border-color: #cbbab3; }
+#teaching .lesson-detail-view .teaching-choice:hover, #teaching .lesson-detail-view .teaching-choice[aria-pressed="true"] { background: #f3dce5; color: #3e3937; border-color: #ab7087; }
+#teaching .lesson-detail-view .teaching-review, #teaching .lesson-detail-view .teaching-reviewer, #teaching .lesson-detail-view .teaching-updated { color: #6c605b; }
+#teaching .lesson-detail-view .lesson-media-credit { color: #655c57; }
+#teaching .lesson-detail-view .lesson-media-credit a { color: #894763; }
+@media (max-width: 700px) { #teaching .teaching-list { grid-template-columns: 1fr; } }
