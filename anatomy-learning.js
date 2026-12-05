@@ -115,6 +115,22 @@
       ],sources:[sources.female,sources.sperm]
     },
     {
+      id:'adult-sexual-responsibility',title:'亲密关系与性行为：责任与谨慎',question:'为什么说爱情需要承担一辈子？为什么不要轻易发生性行为？',
+      summary:'性行为涉及身体健康、可能怀孕、情感责任和法律后果。本页用简化示意帮助理解，并强调谨慎与终身责任。',
+      illustration:{url:'assets/anatomy/responsibility-infographic.jpg',alt:'爱情需要承担一辈子、不要轻易发生性行为的教育图',author:'本站教育示意图',sourceUrl:'',license:'教育用AI生成',licenseUrl:'',changes:'未修改'},
+      extraIllustrations:[
+        {src:'assets/anatomy/responsibility-couple.jpg',alt:'亲密接触需要责任的简化示意',caption:'亲密接触不是游戏。发生性行为前应充分沟通、双方自愿、并认真考虑后果。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/intercourse-schematic.jpg',alt:'性交解剖关系简化示意图',caption:'简化解剖示意（仅供成人理解身体结构）。图为抽象教育图，非真实比例，不代表任何具体姿势推荐。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/intercourse-line.jpg',alt:'性交解剖关系线条示意图',caption:'线条示意版本，帮助理解交合时的大致解剖关系。同样仅供成人教育参考。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+      ],
+      sections:[
+        {heading:'爱情需要承担一辈子',body:'性行为不是一时冲动。它可能带来怀孕、性传播感染、情感依赖或伤害。选择与谁发生性行为，意味着愿意为对方的健康、情感和可能的共同未来负责。真正的爱包括尊重、沟通和长期责任，而不是只追求当下感觉。'},
+        {heading:'不要轻易做这件事',body:'在决定发生性行为之前，双方都应确认：彼此自愿、年龄合法、充分了解避孕与防护方法、愿意承担可能的后果。如果任何一方感到压力、不确定或不安全，就应该停止。没有准备好承担后果时，最好不要发生。'},
+        {heading:'健康与法律',body:'使用可靠的避孕方法可以降低怀孕风险，但没有100%有效的方法。性传播感染也可能在无症状时传播。未成年人发生性行为在法律上有严格限制，可能构成犯罪。有疑问应咨询正规医疗机构或法律专业人士。'},
+        {heading:'关于姿势图的说明',body:'本页提供的示意图仅为简化教育用途，帮助成人理解身体结构关系，不鼓励模仿任何特定姿势，也不代表任何“正确”或“更好”的方式。不同人的身体和舒适度不同。重点永远是双方自愿、安全、尊重和责任。'}
+      ],sources:[sources.female,sources.sperm]
+    },
+    {
       id:'adult-vaginal-discharge',title:'阴道分泌物：正常变化与何时就医',question:'发现分泌物，是不是一定有感染？',summary:'了解分泌物的常见变化与需要咨询医生的信号。',
       sections:[
         {heading:'变化可能是正常的',body:'阴道分泌物有助于维持湿润和清洁。没有明显异味的透明或白色分泌物较常见；量和质地可能随月经周期变化。不能仅凭一项表现自行判断是否感染。'},
