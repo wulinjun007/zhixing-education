@@ -209,8 +209,10 @@
     refs.article.replaceChildren();
     const container = node('article', 'article-detail');
     container.lang = isEnglish ? 'en' : 'zh-Hans';
-    const back = node('a', 'article-return', isEnglish ? '← Back to the library' : '← 返回知识库');
-    back.href = '#library';
+    const origin = window.ZHIXING_TOPIC_ORIGIN;
+    const fromTopic = origin?.articleId === originalArticle.id && origin.stage === window.AGE_STAGE?.get() && /^#topic\/[a-z-]+$/.test(origin.hash || '');
+    const back = node('a', 'article-return', fromTopic ? (isEnglish ? '← Back to topic' : '← 返回专题') : (isEnglish ? '← Back to the library' : '← 返回知识库'));
+    back.href = fromTopic ? origin.hash : '#library';
     const meta = node('p', 'article-meta', [isEnglish && article.topic === 'body' ? 'Body' : labelFor(data.topics || [], article.topic), article.readingTime].filter(Boolean).join(' · '));
     const h1 = node('h1', 'article-title', article.title);
     h1.tabIndex = -1;

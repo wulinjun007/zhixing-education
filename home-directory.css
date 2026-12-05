@@ -1,0 +1,71 @@
+/* 首页主题目录：宽幅图像入口，旧版探索区紧随其后。 */
+.home-directory { background: #faf9f7; color: #252124; padding: 64px 32px 72px; }
+.directory-inner { max-width: 930px; margin: 0 auto; }
+.directory-intro { padding: 0 0 32px; }
+.directory-intro h1 { margin: 10px 0 10px; color:#211d20; font-size:clamp(32px,4vw,48px); font-weight:750; letter-spacing:-.03em; line-height:1.16; }
+.directory-intro > p { margin: 7px 0; color:#655e62; line-height:1.65; font-size:15px; }
+.directory-intro .directory-kicker { font-size:11px; letter-spacing:.14em; font-weight:700; color:#94687a; }
+.directory-intro .directory-stage { font-size:13px; color:#665d63; }
+.directory-list { display:grid; gap:16px; }
+.directory-card { position:relative; display:flex; width:100%; min-height:300px; padding:0; overflow:hidden; border:0; border-radius:3px; background:#51464b; text-align:left; text-decoration:none; cursor:pointer; font:inherit; color:#fff; isolation:isolate; }
+.directory-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.directory-card img[hidden] { display:none; }
+.directory-card img[data-photo-subject="mother"] { object-position:center 28%; }
+.directory-card img[data-photo-subject="family"] { object-position:center 32%; }
+.directory-card img[data-photo-subject="friends"] { object-position:center 22%; }
+.directory-card img[data-photo-subject="access"] { object-position:center 30%; }
+.directory-card img[data-photo-subject="school"] { object-position:center 35%; }
+.directory-card img[data-photo-subject="consultation"] { object-position:center 25%; }
+.directory-card::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(23,17,22,.78),rgba(23,17,22,.36) 55%,rgba(23,17,22,.13)); }
+.directory-card:hover img { transform:scale(1.025); }
+.directory-card img { transition:transform .25s ease; }
+.directory-card:focus-visible { outline:3px solid #bb3f71; outline-offset:4px; }
+.directory-card-text { align-self:center; display:block; padding:28px 38px; text-shadow:0 1px 5px #0008; }
+.directory-card strong { display:block; color:white; font-size:clamp(23px,2.5vw,31px); line-height:1.2; letter-spacing:.01em; }
+.directory-card small { display:block; color:#fff; margin-top:7px; font-size:13px; letter-spacing:.02em; }
+.directory-card .directory-arrow { position:absolute; right:34px; top:50%; transform:translateY(-50%); font-size:24px; color:white; }
+.directory-credits { margin:24px 0 0; color:#635d60; font-size:12px; }
+.directory-credits a { color:#70445a; text-decoration:underline; }
+.original-home-label { padding-top:38px; color:#d8cbd1; font-size:13px; font-weight:700; letter-spacing:.08em; }
+.original-home-label span { margin-left:8px; color:#aaa0a8; font-size:10px; letter-spacing:.12em; }
+.av-hero h2 { margin:12px 0 14px; font-size:clamp(38px,5vw,68px); font-weight:850; letter-spacing:-.03em; line-height:1.12; }
+@media(max-width:820px) { .home-directory { padding:40px 20px 48px; } .directory-intro { padding-bottom:22px; } .directory-list { gap:12px; } .directory-card { min-height:185px; } .directory-card-text { padding:22px 24px; } .directory-card .directory-arrow { right:22px; } }
+@media(prefers-reduced-motion:reduce) { .directory-card img { transition:none; } }
+/* 独立专题详情，入口始终经过现有阶段过滤。 */
+.topic-view { min-height:70vh; padding:44px 32px 90px; background:#faf9f7; color:#282126; }
+.topic-view[hidden] { display:none; }
+.topic-inner { max-width:930px; margin:0 auto; }
+.topic-back { display:inline-block; margin-bottom:20px; color:#76556a; font-size:14px; text-decoration:none; }
+.topic-back:hover { text-decoration:underline; }
+.topic-hero { position:relative; display:flex; align-items:end; min-height:300px; overflow:hidden; border-radius:3px; background:#51464b; isolation:isolate; }
+.topic-hero-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.topic-hero-image[hidden],.topic-entry-image[hidden] { display:none; }
+.topic-hero:before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(23,17,22,.8),rgba(23,17,22,.27)); }
+.topic-hero-text { padding:36px 38px; color:#fff; }
+.topic-hero-kicker { margin:0 0 8px; font-size:13px; letter-spacing:.08em; color:#fff; }
+.topic-heading { margin:0; font-size:clamp(30px,4vw,44px); line-height:1.2; }
+.topic-intro { margin:24px 0 12px; color:#61575e; line-height:1.7; }
+.topic-review { margin:0; padding:14px 16px; background:#f1e9eb; color:#624b54; font-size:13px; line-height:1.6; }
+.topic-group { margin-top:42px; }
+.topic-group-title { margin:0 0 16px; font-size:24px; color:#272025; }
+.topic-entry-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.topic-entry { display:flex; min-width:0; background:#fff; border:1px solid #e7e0e3; border-radius:3px; overflow:hidden; }
+.topic-entry-image { width:38%; max-width:160px; object-fit:contain; background:white; }
+.topic-entry-copy { flex:1; min-width:0; padding:18px; }
+.topic-entry-type { margin:0 0 6px; color:#a0496b; font-size:12px; font-weight:700; }
+.topic-entry-title { margin:0; font-size:17px; line-height:1.45; }
+.topic-entry-title a { display:block; color:#2c2529; text-decoration:none; }
+.topic-entry-title a:hover { text-decoration:underline; }
+.topic-entry-summary { margin:8px 0 0; font-size:13px; line-height:1.65; color:#675d63; }
+.topic-entry-credit { display:inline-block; margin-top:8px; font-size:12px; color:#8d4766; }
+@media(max-width:650px) { .topic-view { padding:28px 20px 75px; } .topic-hero { min-height:185px; } .topic-hero-text { padding:24px; } .topic-entry-grid { grid-template-columns:1fr; } .topic-entry-image { width:33%; } }
+.topic-empty { margin:30px 0 0; padding:20px; background:#fff; border:1px solid #e7e0e3; color:#625a5f; line-height:1.6; }
+
+.topic-adult-switch { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:16px 0; }
+.topic-adult-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border:1px solid #9e315e; border-radius:3px; background:#9e315e; color:white; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.topic-adult-button:hover { background:#81294e; }
+.topic-adult-button:focus-visible { outline:3px solid #d68da9; outline-offset:3px; }
+.topic-adult-explanation { margin:0; color:#62575d; font-size:13px; line-height:1.6; }
+
+.topic-reference { font-size:13px; color:#675d63; line-height:1.6; }
+.topic-reference a { color:#80465e; text-decoration:underline; }
