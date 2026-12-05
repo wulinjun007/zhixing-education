@@ -121,7 +121,10 @@
       extraIllustrations:[
         {src:'assets/anatomy/responsibility-couple.jpg',alt:'亲密接触需要责任的简化示意',caption:'亲密接触不是游戏。发生性行为前应充分沟通、双方自愿、并认真考虑后果。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/intercourse-schematic.jpg',alt:'性交解剖关系简化示意图',caption:'简化解剖示意（仅供成人理解身体结构）。图为抽象教育图，非真实比例，不代表任何具体姿势推荐。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
-        {src:'assets/anatomy/intercourse-line.jpg',alt:'性交解剖关系线条示意图',caption:'线条示意版本，帮助理解交合时的大致解剖关系。同样仅供成人教育参考。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
+        {src:'assets/anatomy/intercourse-line.jpg',alt:'性交解剖关系线条示意图',caption:'线条示意版本，帮助理解交合时的大致解剖关系。同样仅供成人教育参考。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-side.jpg',alt:'侧卧位手绘简化示意',caption:'侧卧位手绘简化示意。仅供成人理解，不鼓励模仿，重点是自愿与责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-side-abstract.jpg',alt:'侧卧亲密抽象手绘',caption:'更抽象的侧卧示意，强调亲密接触需要责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-above-abstract.jpg',alt:'上方亲密抽象手绘',caption:'抽象示意，不代表具体姿势推荐。发生性行为前请认真考虑后果。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
       ],
       sections:[
         {heading:'爱情需要承担一辈子',body:'性行为不是一时冲动。它可能带来怀孕、性传播感染、情感依赖或伤害。选择与谁发生性行为，意味着愿意为对方的健康、情感和可能的共同未来负责。真正的爱包括尊重、沟通和长期责任，而不是只追求当下感觉。'},
