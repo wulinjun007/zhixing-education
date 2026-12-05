@@ -123,6 +123,10 @@
         {src:'assets/anatomy/intercourse-schematic.jpg',alt:'性交解剖关系简化示意图',caption:'简化解剖示意（仅供成人理解身体结构）。图为抽象教育图，非真实比例，不代表任何具体姿势推荐。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/intercourse-line.jpg',alt:'性交解剖关系线条示意图',caption:'线条示意版本，帮助理解交合时的大致解剖关系。同样仅供成人教育参考。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-side.jpg',alt:'侧卧位手绘简化示意',caption:'侧卧位手绘简化示意。仅供成人理解，不鼓励模仿，重点是自愿与责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-standing.jpg',alt:'站着做手绘简化示意',caption:'站着做简化示意。仅供成人教育参考，不鼓励模仿。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-face-to-face.jpg',alt:'面对面站立简化示意',caption:'面对面站立简化示意。强调双方自愿与沟通。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-kneeling.jpg',alt:'跪姿简化示意',caption:'跪姿简化示意。仅供理解，不代表推荐。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
+        {src:'assets/anatomy/position-grid.jpg',alt:'多种姿势简化图标示意',caption:'多种简化图标示意。图为教育抽象，不鼓励模仿任何具体姿势。重点始终是自愿、安全与责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-side-abstract.jpg',alt:'侧卧亲密抽象手绘',caption:'更抽象的侧卧示意，强调亲密接触需要责任。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''},
         {src:'assets/anatomy/position-above-abstract.jpg',alt:'上方亲密抽象手绘',caption:'抽象示意，不代表具体姿势推荐。发生性行为前请认真考虑后果。',credit:'本站教育示意图（AI 生成）',sourceName:'知性教育示意图',sourceUrl:''}
       ],
