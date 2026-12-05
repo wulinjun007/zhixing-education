@@ -24,7 +24,7 @@
     {
       id:'adult-anatomy-internal-female',title:'认识女性常见生殖结构',question:'卵巢、输卵管、子宫、宫颈和阴道分别在哪里？',
       summary:'用示意图和简明介绍认识盆腔中的结构，了解它们各自的作用。',
-      illustration:{url:'https://upload.wikimedia.org/wikipedia/commons/6/64/%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',alt:'女性内生殖器结构示意图，标注卵巢、输卵管、子宫等部位',author:'Chunjie11',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',changes:'未修改'},
+      illustration:{url:'assets/anatomy/female-reproductive-structure.jpg',alt:'女性内生殖器结构示意图，标注卵巢、输卵管、子宫等部位',author:'Chunjie11',sourceUrl:'https://commons.wikimedia.org/wiki/File:%E5%A5%B3%E6%80%A7%E7%94%9F%E6%AE%96%E5%99%A8%E7%BB%93%E6%9E%84.jpg',license:'CC0 1.0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/',changes:'未修改'},
       sections:[
         {heading:'从外到内认识',body:'外阴指身体外部的相关结构，包括阴唇、阴蒂和阴道口。阴道是通向宫颈的肌性管道；宫颈是子宫的下部。尿道口和阴道口是不同的开口。图示帮助认识位置，但每个人的身体可能有自然差异。'},
         {heading:'卵巢、输卵管和子宫',body:'卵巢参与产生激素，卵细胞在卵巢中发育；排卵时卵细胞可能被输卵管捕获。输卵管是卵细胞运输的通道，受精通常发生在输卵管。子宫是怀孕后胚胎可能着床并继续发育的地方。'},
@@ -34,7 +34,7 @@
     {
       id:'adult-anatomy-internal-male',title:'认识男性常见生殖结构',question:'精子从哪里产生，怎样到达尿道？',
       summary:'结合剖面图认识睾丸、附睾、输精管及相关腺体，并分清精子与精液。',
-      illustration:{url:'https://upload.wikimedia.org/wikipedia/commons/d/d9/Human_male_reproductive_system_zh.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original',alt:'男性生殖系统中文剖面示意图，标注睾丸、附睾、输精管及尿道等',author:'Wumingbai',sourceUrl:'https://commons.wikimedia.org/wiki/File:Human_male_reproductive_system_zh.svg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',changes:'未修改'},
+      illustration:{url:'assets/anatomy/Human_male_reproductive_system_zh.svg',alt:'男性生殖系统中文剖面示意图，标注睾丸、附睾、输精管及尿道等',author:'Wumingbai',sourceUrl:'https://commons.wikimedia.org/wiki/File:Human_male_reproductive_system_zh.svg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',changes:'未修改'},
       sections:[
         {heading:'结构和路径',body:'睾丸产生精子和激素。精子进入附睾后继续成熟并储存，随后可经输精管向前输送；精囊和前列腺等产生的液体参与形成精液，最终经尿道排出。尿道也用于排尿，但两种过程受身体机制调节。'},
         {heading:'精子与精液',body:'精子是生殖细胞；精液是射精时排出的液体，其中可含精子以及多种腺体分泌物。外观、量与生育能力不能凭单次观察判断；有疑问可以咨询正规医疗机构。'},

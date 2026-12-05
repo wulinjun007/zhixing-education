@@ -1,0 +1,63 @@
+/* 长文阅读区：暖纸色背景与深灰正文，避免高亮白字在纯黑底上造成视觉疲劳。 */
+.article-view {
+  box-sizing: border-box;
+  max-width: 850px;
+  padding: 54px clamp(24px, 5vw, 60px) 80px;
+  background: #f7f4ef;
+  color: #302c2c;
+}
+.article-view h1,
+.article-view h2,
+.article-view h3 { color: #292626; }
+.article-view h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.28; }
+.article-view .article-meta { color: #765d66; font-size: 13px; }
+.article-view .article-intro { color: #4d4744; font-size: 17px; line-height: 1.85; }
+.article-view .article-question,
+.article-view .article-age,
+.article-view .article-reviewer,
+.article-view .article-updated { color: #5f5753; font-size: 14px; line-height: 1.75; }
+.article-view .article-review {
+  color: #62483d;
+  background: #eee7df;
+  border-left: 2px solid #aa8878;
+  border-radius: 0;
+}
+.article-view .article-section { margin-top: 36px; }
+.article-view .article-section h2 { color: #2f2928; font-size: 21px; line-height: 1.4; }
+.article-view .article-section p { color: #3e3937; font-size: 16px; line-height: 1.95; }
+.article-view .article-return,
+.article-view .article-sources a,
+.article-view .article-illustration a { color: #78435a; text-underline-offset: 3px; }
+.article-view .article-return:focus-visible,
+.article-view .article-sources a:focus-visible,
+.article-view .article-illustration a:focus-visible,
+.article-view .body-legend-control select:focus-visible { outline-color: #7d3c5c; }
+.article-view .article-illustration {
+  background: #fff;
+  border: 1px solid #ded7d1;
+  border-radius: 3px;
+}
+.article-view .article-illustration figcaption,
+.article-view .article-illustration .body-legend-content p,
+.article-view .article-illustration .article-image-error { color: #544d4a; }
+.article-view .body-legend-control { color: #3e3836; }
+.article-view .body-legend-control select { background:#fff; color:#302c2c; border-color:#94877e; }
+.article-view .article-sources { margin-top: 44px; padding: 22px 0 0; background: transparent; color: #3e3937; border: 0; border-top: 1px solid #d9d0c8; border-radius: 0; }
+.article-view .article-sources h2,
+.article-view .article-sources h3 { color: #302b29; }
+.article-view .article-review-footer { color: #675e59; }
+@media (max-width: 700px) {
+  .article-view { padding: 30px 22px 60px; }
+  .article-view h1 { font-size: clamp(28px, 7.2vw, 36px); }
+  .article-view .article-intro { font-size: 16px; }
+  .article-view .article-section p { line-height: 1.9; }
+  .article-view .article-illustration { padding: 12px; }
+  .article-view .body-legend-control { flex-wrap: wrap; }
+}
+/* 弱化容器，让内容标题、来源链接和操作成为视觉重点。 */
+.topic-entry { background:transparent; border:0; border-bottom:1px solid #e6dfdc; border-radius:0; }
+.topic-entry-copy { padding:18px 12px; }
+.resources-disclaimer { border:0; border-left:2px solid #9c7a83; border-radius:0; }
+.knowsex-index { padding:20px 0; border:0; border-top:1px solid #474149; border-radius:0; background:transparent; }
+.knowsex-index li a { padding:6px 0; border:0; border-radius:0; color:#ffc0d5; text-decoration:underline; text-underline-offset:3px; }
+.knowsex-index ul { gap:12px 20px; }

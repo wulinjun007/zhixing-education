@@ -1,0 +1,17 @@
+.image-zoomable { cursor:zoom-in; }
+.image-zoomable:focus-visible { outline:3px solid #ce4a7c; outline-offset:3px; }
+.image-viewer { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#171519; color:#fff; overflow:hidden; }
+.image-viewer::backdrop { background:rgba(0,0,0,.88); }
+.image-viewer[open] { display:flex; flex-direction:column; }
+.image-viewer-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; background:#222027; }
+.image-viewer-title { font-size:16px; }
+.image-viewer-controls { display:flex; align-items:center; gap:8px; }
+.image-viewer-controls button { min-width:42px; min-height:42px; padding:8px 12px; background:#39353c; color:#fff; border:1px solid #6d646e; border-radius:4px; font-size:16px; cursor:pointer; }
+.image-viewer-controls button:focus-visible { outline:3px solid #ff9dc0; outline-offset:2px; }
+.image-viewer-scale { min-width:48px; text-align:center; font-size:13px; }
+.image-viewer-viewport { flex:1; min-height:0; overflow:auto; display:flex; background:#111; }
+.image-viewer-image { display:block; flex:none; height:auto; max-width:none; margin:auto; background:#fff; }
+.image-viewer-description { margin:0; padding:10px 20px; color:#ddd5dd; font-size:13px; line-height:1.5; max-height:90px; overflow:auto; }
+@media(max-width:600px) { .image-viewer-bar { padding:8px 12px; } .image-viewer-title { font-size:14px; } .image-viewer-controls { gap:4px; } .image-viewer-controls button { min-width:40px; padding:6px 8px; } .image-viewer-description { padding:8px 12px; } }
+.article-illustration::before { content:'点击图片放大查看'; display:block; padding:10px 16px 0; color:#585058; font-size:13px; }
+html[lang^="en"] .article-illustration::before { content:'Select the image to enlarge'; }

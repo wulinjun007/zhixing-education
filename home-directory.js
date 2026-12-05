@@ -5,18 +5,18 @@
   const stageStatus = document.getElementById('directory-stage');
   if (!list || !stageStatus || !window.AGE_STAGE) return;
   const assets = {
-    blossom:'https://images.pexels.com/photos/7394448/pexels-photo-7394448.jpeg?auto=compress&w=1400',
-    family:'https://images.pexels.com/photos/8035978/pexels-photo-8035978.jpeg?auto=compress&w=1400',
-    mother:'https://images.pexels.com/photos/5094014/pexels-photo-5094014.jpeg?auto=compress&w=1400',
-    friends:'https://images.pexels.com/photos/7267090/pexels-photo-7267090.jpeg?auto=compress&w=1400',
-    access:'https://images.pexels.com/photos/7698665/pexels-photo-7698665.jpeg?auto=compress&w=1400',
-    school:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg/960px-An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg',
-    period:'https://images.pexels.com/photos/3958548/pexels-photo-3958548.jpeg?auto=compress&w=1400',
-    notebook:'https://images.pexels.com/photos/5554650/pexels-photo-5554650.jpeg?auto=compress&w=1400',
-    book:'https://images.pexels.com/photos/30756622/pexels-photo-30756622.jpeg?auto=compress&w=1400',
-    meds:'https://images.pexels.com/photos/13105348/pexels-photo-13105348.jpeg?auto=compress&w=1400',
-    health:'https://images.pexels.com/photos/5995033/pexels-photo-5995033.jpeg?auto=compress&w=1400',
-    consultation:'https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&w=1400'
+    blossom:'assets/home/pexels-7394448.jpg',
+    family:'assets/home/pexels-8035978.jpg',
+    mother:'assets/home/pexels-5094014.jpg',
+    friends:'assets/home/pexels-7267090.jpg',
+    access:'assets/home/pexels-7698665.jpg',
+    school:'assets/home/commons-sexual-health-lesson.jpg',
+    period:'assets/home/pexels-3958548.jpg',
+    notebook:'assets/home/pexels-5554650.jpg',
+    book:'assets/home/pexels-30756622.jpg',
+    meds:'assets/home/pexels-13105348.jpg',
+    health:'assets/home/pexels-5995033.jpg',
+    consultation:'assets/home/pexels-6129681.jpg'
   };
   const all=['preschool','primary','middle','high','adult','educator'];
   const older=['middle','high','adult','educator'];

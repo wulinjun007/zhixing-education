@@ -13,7 +13,7 @@
       id:'adult-anatomy-vulva-clitoris', title:'认识外阴与阴蒂：看得见的部分和内部结构',
       question:'外阴和阴道一样吗？阴蒂是不是只有外面看到的一小部分？',
       summary:'认识外阴的主要结构，以及阴蒂可见部分与内部勃起组织之间的关系。',
-      illustration:{url:'https://upload.wikimedia.org/wikipedia/commons/0/0a/Clitoris_Anatomy.svg',alt:'外阴与阴蒂内部结构示意：①阴蒂头，②阴蒂海绵体，③阴蒂脚，④尿道口，⑤阴道口，⑥前庭球；图中文字可能随浏览器语言变化',author:'Amphis（原图）、Marnanel（矢量化）、Xeror（多语言优化）',sourceUrl:'https://commons.wikimedia.org/wiki/File:Clitoris_Anatomy.svg',license:'公共领域（作者声明）',licenseUrl:'https://commons.wikimedia.org/wiki/File:Clitoris_Anatomy.svg#Licensing',changes:'未修改'},
+      illustration:{url:'assets/anatomy/clitoris-anatomy.svg',alt:'外阴与阴蒂内部结构示意：①阴蒂头，②阴蒂海绵体，③阴蒂脚，④尿道口，⑤阴道口，⑥前庭球；图中文字可能随浏览器语言变化',author:'Amphis（原图）、Marnanel（矢量化）、Xeror（多语言优化）',sourceUrl:'https://commons.wikimedia.org/wiki/File:Clitoris_Anatomy.svg',license:'公共领域（作者声明）',licenseUrl:'https://commons.wikimedia.org/wiki/File:Clitoris_Anatomy.svg#Licensing',changes:'未修改'},
       sections:[
         {heading:'先分清外阴与阴道',body:'外阴是外部生殖结构的统称，包括阴唇、阴蒂和阴道口等；阴道则是身体内部通向宫颈的肌性管道。尿道口和阴道口是不同的开口，分别与排尿和阴道相通。身体的形状、颜色和左右是否对称都可能有自然差异。'},
         {heading:'阴蒂不只有表面的一点',body:'阴蒂是有神经和勃起组织的器官。阴蒂头位于外阴前部，可能被阴蒂包皮部分覆盖；它是可能从外部看到的一部分。阴蒂的体部和两侧的阴蒂脚延伸在身体内部，邻近的前庭球也含有勃起组织。图中为帮助理解位置的示意，并不能代表每个人的实际形状或比例。'},

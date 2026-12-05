@@ -57,7 +57,7 @@
     const content = element('div'); content.className = 'body-legend-content';
     caption.replaceChildren(label, content);
     const englishImage = article.id === 'adult-anatomy-internal-male' ? {
-      url: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Human_male_reproductive_system_en.svg',
+      url: 'assets/anatomy/Human_male_reproductive_system_en.svg',
       alt: 'English-labelled cross-section of the male reproductive system, including the testes, epididymis and vas deferens.',
       author: 'Wumingbai', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Human_male_reproductive_system_en.svg',
       license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'

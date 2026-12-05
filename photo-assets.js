@@ -5,7 +5,7 @@
   "hero-1": {
     "id": "classroom-puberty",
     "subject": "乌干达学校的一节青春期教育课",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg/960px-An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg",
+    "url": "assets/home/commons-sexual-health-lesson.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg",
     "author": "International Citizen Service / Remi Bumstead",
     "license": "CC BY 2.0",
@@ -15,7 +15,7 @@
   "hero-2": {
     "id": "sanitary-towel",
     "subject": "卫生巾用品",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/A_Sanitary_Towel_on_White_Background.jpg",
+    "url": "assets/photos/commons-sanitary-towel.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:A_Sanitary_Towel_on_White_Background.jpg",
     "author": "Linn.KnowSex",
     "license": "CC BY 4.0",
@@ -25,7 +25,7 @@
   "hero-3": {
     "id": "puberty-reading",
     "subject": "坦桑尼亚学校学习月经和青春期知识",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Hygiene_education_at_school_for_both_girls_and_boys_%28photo_by_Marni_Sommer%29_%285741027150%29.jpg",
+    "url": "assets/photos/commons-hygiene-education.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Hygiene_education_at_school_for_both_girls_and_boys_(photo_by_Marni_Sommer)_(5741027150).jpg",
     "author": "Marni Sommer / SuSanA Secretariat",
     "license": "CC BY 2.0",
@@ -35,7 +35,7 @@
   "hero-4": {
     "id": "sanitary-structure",
     "subject": "卫生巾结构",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Structure_of_Sanitary_Towels.jpg",
+    "url": "assets/photos/commons-sanitary-structure.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Structure_of_Sanitary_Towels.jpg",
     "author": "Linn.KnowSex",
     "license": "CC BY 4.0",
@@ -45,7 +45,7 @@
   "hero-5": {
     "id": "period-supplies",
     "subject": "英国月经用品捐赠箱",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Red_Box_Project_donation_box.jpg",
+    "url": "assets/photos/commons-period-donation-box.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Red_Box_Project_donation_box.jpg",
     "author": "Mvolz",
     "license": "CC0 1.0",
@@ -55,7 +55,7 @@
   "story-1": {
     "id": "classroom-puberty",
     "subject": "乌干达学校的一节青春期教育课",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg/960px-An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg",
+    "url": "assets/home/commons-sexual-health-lesson.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:An_ICS_volunteer_delivers_a_sexual_health_lesson.jpg",
     "author": "International Citizen Service / Remi Bumstead",
     "license": "CC BY 2.0",
@@ -65,7 +65,7 @@
   "story-2": {
     "id": "puberty-reading",
     "subject": "坦桑尼亚学校学习月经和青春期知识",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Hygiene_education_at_school_for_both_girls_and_boys_%28photo_by_Marni_Sommer%29_%285741027150%29.jpg",
+    "url": "assets/photos/commons-hygiene-education.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Hygiene_education_at_school_for_both_girls_and_boys_(photo_by_Marni_Sommer)_(5741027150).jpg",
     "author": "Marni Sommer / SuSanA Secretariat",
     "license": "CC BY 2.0",
@@ -75,7 +75,7 @@
   "story-3": {
     "id": "pexels-3958548",
     "subject": "卫生巾与小花，月经用品示意照片",
-    "url": "https://images.pexels.com/photos/3958548/pexels-photo-3958548.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "url": "assets/home/pexels-3958548.jpg",
     "source": "https://www.pexels.com/photo/close-up-of-sanitary-pad-3958548/",
     "author": "Polina Zimmerman",
     "license": "Pexels License",
@@ -85,7 +85,7 @@
   "story-4": {
     "id": "pexels-6129681",
     "subject": "医疗人员交流，素材示意",
-    "url": "https://images.pexels.com/photos/6129681/pexels-photo-6129681.jpeg?auto=compress&dpr=1&h=750&w=1260",
+    "url": "assets/home/pexels-6129681.jpg",
     "source": "https://www.pexels.com/photo/doctor-talking-to-a-patient-6129681/",
     "author": "RDNE Stock project",
     "license": "Pexels License",
@@ -95,7 +95,7 @@
   "story-5": {
     "id": "pregnancy-test",
     "subject": "验孕测试示例",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Urine_Pregnancy_test_positive_and_negative_devices.jpg",
+    "url": "assets/photos/commons-pregnancy-test.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Urine_Pregnancy_test_positive_and_negative_devices.jpg",
     "author": "Ajay Kumar Chaurasiya",
     "license": "CC BY-SA 4.0",
@@ -105,7 +105,7 @@
   "story-6": {
     "id": "period-supplies",
     "subject": "英国月经用品捐赠箱",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Red_Box_Project_donation_box.jpg",
+    "url": "assets/photos/commons-period-donation-box.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Red_Box_Project_donation_box.jpg",
     "author": "Mvolz",
     "license": "CC0 1.0",
@@ -113,8 +113,8 @@
     "note": "真实地点为英国牛津；不能称本站提供此捐赠服务"
   }
 };
-  photos["adult-talk"] = {"subject": "两位成年人在公共场所交谈", "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Couple_talking_%2832183069547%29.jpg", "source": "https://commons.wikimedia.org/wiki/File:Couple_talking_(32183069547).jpg", "author": "Pedro Ribeiro Simões", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "note": "示意普通沟通，拍摄于葡萄牙；不代表图片人物的健康、关系或经历。"};
-  photos["women-talk"] = {"subject": "两人在桌边交谈", "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Pexels-photo-1181717.jpg", "source": "https://commons.wikimedia.org/wiki/File:Pexels-photo-1181717.jpg", "author": "Christina Morillo", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "note": "示意普通沟通，不代表图片人物的健康、职业或经历。"};
+  photos["adult-talk"] = {"subject": "两位成年人在公共场所交谈", "url": "assets/photos/commons-adults-talking.jpg", "source": "https://commons.wikimedia.org/wiki/File:Couple_talking_(32183069547).jpg", "author": "Pedro Ribeiro Simões", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "note": "示意普通沟通，拍摄于葡萄牙；不代表图片人物的健康、关系或经历。"};
+  photos["women-talk"] = {"subject": "两人在桌边交谈", "url": "assets/photos/commons-women-talking.jpg", "source": "https://commons.wikimedia.org/wiki/File:Pexels-photo-1181717.jpg", "author": "Christina Morillo", "license": "CC0 1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "note": "示意普通沟通，不代表图片人物的健康、职业或经历。"};
   function applyImage(img) {
     const item = photos[img.dataset.photo];
     if (!item) return;
