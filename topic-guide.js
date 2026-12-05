@@ -12,6 +12,8 @@
         {
           sensitive: true,
           src: 'assets/anatomy/vulva-anatomy-labeled.jpg',
+          w: 934,
+          h: 1024,
           alt: '外阴各部位的中文标注图：阴蒂包皮、阴蒂、大阴唇、小阴唇、尿道口、阴道口、会阴与肛门',
           caption: '外阴的外部结构。大阴唇与小阴唇位于两侧，保护阴蒂、尿道口和阴道口；尿道口与阴道口是两个分开的开口，肛门位于会阴之后。',
           credit: 'Jmarchn 原图、GnolizX 中文标注，中文标注版经 KnowSex 引用',
@@ -21,6 +23,8 @@
         },
         {
           src: 'assets/anatomy/female-reproductive-blausen-zh.png',
+          w: 2000,
+          h: 2000,
           alt: '女性生殖系统示意图：标注卵巢、输卵管、子宫、子宫颈与阴道',
           caption: '女性生殖系统。卵巢产生卵子并分泌雌激素与孕激素；输卵管接纳卵子；子宫是胚胎着床和发育的场所；子宫颈连接子宫与阴道，阴道也是产道。',
           credit: 'BruceBlaus 原作，Witcater 简体中文改编',
@@ -30,6 +34,8 @@
         },
         {
           src: 'assets/anatomy/Human_male_reproductive_system_zh.svg',
+          w: 442,
+          h: 281,
           alt: '男性生殖系统中文示意图：标注睾丸、附睾、输精管、精囊、前列腺与尿道',
           caption: '男性生殖系统。睾丸产生精子与雄激素；附睾储存精子并让其成熟；输精管、精囊、前列腺与尿道共同完成精液的输送和排出。',
           credit: 'Wumingbai',
@@ -40,6 +46,8 @@
         {
           sensitive: true,
           src: 'assets/anatomy/vulva-variation.jpg',
+          w: 1113,
+          h: 1024,
           alt: '六种不同外形的女阴照片拼图，阴唇大小、形状、颜色与阴毛多少各不相同',
           caption: '外阴外观的个体差异。阴唇的大小、长短、颜色、是否突出于大阴唇之外，以及阴毛的多少和分布，都属于正常范围，并不存在“标准”外观。',
           credit: 'Coupleabc 改自多张 Wikimedia Commons 图片',
@@ -50,6 +58,8 @@
         {
           sensitive: true,
           src: 'assets/anatomy/breast-anatomy.jpg',
+          w: 916,
+          h: 579,
           alt: '乳房外部的标注图：乳房、乳晕与乳头',
           caption: '乳房、乳晕与乳头。乳房在生物学上不属于生殖系统，但与哺乳和性发育密切相关；乳房的大小和形状不影响哺乳能力，两侧轻微不对称也很常见。',
           credit: 'Wikimedia Commons（GFDL，需署名）',
@@ -60,6 +70,8 @@
         {
           sensitive: true,
           src: 'assets/anatomy/hymen-shapes.jpg',
+          w: 1141,
+          h: 1495,
           alt: '四种处女膜形态的医学图示：环形、新月形、中隔分离形与不规则形',
           caption: '处女膜的可能形态。处女膜是阴道口周围的一圈黏膜皱襞，中间有孔，形状因人而异。运动、使用卫生棉条、自慰或性行为都可能使它变化，也可能完全没有变化，因此不能用来判断是否有过性行为。',
           credit: '摘自 Evaluation of the Sexually Abused Child（第 2 版），Oxford University Press，2000；经 KnowSex 以教学目的引用',
@@ -69,6 +81,8 @@
         },
         {
           src: 'assets/anatomy/ovulation-ovary.png',
+          w: 704,
+          h: 675,
           alt: '卵巢排卵示意图：标注输卵管、黄体、卵巢、发育中的卵子、刚排出的卵子、子宫、子宫颈与阴道',
           caption: '排卵与卵巢。卵泡发育成熟后排出卵子，由输卵管伞端接纳；排卵后卵泡变成黄体，分泌黄体素（孕激素）。',
           credit: '改自 zealthy.in，经 KnowSex 引用',
@@ -78,6 +92,8 @@
         },
         {
           src: 'assets/anatomy/menstrual-cycle-zh.png',
+          w: 978,
+          h: 1158,
           alt: '以 28 天为例的月经周期示意图：卵泡发育、激素水平与子宫内膜的变化',
           caption: '月经周期示意。28 天只是一个平均值，周期长短与排卵时间因人而异，不能据此推算“安全期”或判断是否怀孕。',
           credit: 'Chris 73 原作，KaurJmeb 中文改编，Dingar 简体中文改编',
@@ -110,6 +126,8 @@
       figures: [
         {
           src: 'assets/anatomy/genital-development.png',
+          w: 2246,
+          h: 2436,
           alt: '人类外生殖结构从共同早期组织分化形成不同结构的医学示意图',
           caption: '外生殖器的分化。胚胎早期男女外生殖器外观相同，在性激素作用下分化：阴蒂与阴茎、小阴唇与阴囊、大阴唇与阴囊中缝来自相同的胚胎结构，青春期后进一步发育成熟。',
           credit: 'Sciencia58；本站未修改原图',
@@ -135,6 +153,8 @@
       figures: [
         {
           src: 'assets/anatomy/menstrual-cycle-zh.png',
+          w: 978,
+          h: 1158,
           alt: '以 28 天为例的月经周期示意图：卵泡发育、体温、激素水平与子宫内膜的变化',
           caption: '以 28 天为例的周期：卵泡期与黄体期、雌激素与孕激素的变化、子宫内膜增厚与脱落。实际周期长短和排卵时间因人而异。',
           credit: 'Chris 73 原作，KaurJmeb 中文改编，Dingar 简体中文改编',
@@ -144,6 +164,8 @@
         },
         {
           src: 'assets/anatomy/ovulation-ovary.png',
+          w: 704,
+          h: 675,
           alt: '卵巢排卵示意图：标注输卵管、黄体、卵巢、发育中的卵子、刚排出的卵子、子宫与阴道',
           caption: '排卵前后卵巢里的变化。成熟卵泡排出卵子后形成黄体；黄体分泌的孕激素让子宫内膜继续为着床做准备。',
           credit: '改自 zealthy.in，经 KnowSex 引用',
@@ -171,6 +193,8 @@
           sensitive: true,
           maskLabel: '含裸体艺术图像',
           src: 'assets/anatomy/klimt-seated-woman.jpg',
+          w: 450,
+          h: 625,
           alt: '奥地利画家 Gustav Klimt 的素描：一位坐着的女性',
           caption: '艺术中的身体：Gustav Klimt 的素描（公有领域）。艺术作品里的裸体与性，和医学图示的表达目的不同，可以放在一起理解。',
           credit: 'Gustav Klimt；图片经 KnowSex 引用',
@@ -182,6 +206,8 @@
           sensitive: true,
           maskLabel: '含人体照片',
           src: 'assets/anatomy/pregnancy-26-weeks.jpg',
+          w: 822,
+          h: 1400,
           alt: '怀孕约 26 周的女性侧身照片，腹部明显隆起',
           caption: '怀孕约 26 周时的腹部形态。孕期身体变化因人而异，产检与体重管理应听从医生建议。',
           credit: 'Tom Adriaenssen',
@@ -216,6 +242,8 @@
     image.alt = entry.alt;
     image.loading = 'lazy';
     image.decoding = 'async';
+    // Reserve the real aspect ratio so the figure has its proper size before the file arrives.
+    if (entry.w && entry.h) { image.width = entry.w; image.height = entry.h; }
     image.addEventListener('error', () => { image.hidden = true; }, { once: true });
     media.append(image);
     // Anatomy photographs stay behind a dark blur until the reader chooses to look.
@@ -231,6 +259,8 @@
         event.preventDefault();
         event.stopPropagation();
         box.classList.remove('topic-figure-masked');
+        // Fetch the file now in case lazy loading has not reached it yet.
+        if (!image.complete) image.loading = 'eager';
       };
       box.addEventListener('click', reveal, true);
       box.addEventListener('keydown', reveal, true);
