@@ -28,6 +28,8 @@
   const original = new WeakMap();
   const rootElements = () => document.querySelectorAll(roots);
   function translateText(node) {
+    // The tab row sets its own labels and lang attributes (top-tabs.js).
+    if(node.parentElement?.closest('.top-tabs')) return;
     const current=node.nodeValue;
     if (!original.has(node)) original.set(node,current);
     const source=original.get(node);

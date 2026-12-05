@@ -4,6 +4,7 @@ main, .site-footer { margin-left: 0; }
 .av-header .av-brand { color:#262124; }
 .av-header .av-brand span { color:#716a6e; }
 .av-header nav { color:#514a4d; }
+.av-header .language-control { color:#716a6e; }
 .av-header .av-help { background:#a74c70; color:#fff; }
 .av-header a:focus-visible { outline:3px solid #a74c70; outline-offset:4px; }
 .knowledge-section { color:#2f292c; }
