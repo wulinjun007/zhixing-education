@@ -118,14 +118,14 @@
       {href:'#video-BV1p8411c75r',image:window.ZHIXING_VIDEO_COVERS?.BV1p8411c75r || '',meta:'女童保护 · 科普视频',title:'认识身体和隐私部位',summary:'和孩子一起认识身体与隐私。'}
     ];
     const femaleArticles = [
-      {href:'#read/adult-anatomy-internal-female', meta:en?'Article':'科普文章', title:en?'Female reproductive anatomy':'认识女性常见生殖结构', summary:en?'Overview of common female reproductive structures.':'用示意图认识盆腔中的结构及其作用。'},
-      {href:'#read/adult-anatomy-vulva-clitoris', meta:en?'Article':'科普文章', title:en?'Vulva and clitoris':'认识外阴与阴蒂', summary:en?'External structures and their functions.':'认识外阴各部分及阴蒂的位置与作用。'},
-      {href:'#read/p03', meta:en?'Article':'科普文章', title:en?'First period':'第一次月经怎么办', summary:en?'What to know about the first period.':'知道初潮是可能发生的变化，并找到用品与帮助。'}
+      {href:'#read/adult-anatomy-internal-female', image:'assets/anatomy/female-sagittal-1.jpg', meta:en?'Article':'科普文章', title:en?'Female reproductive anatomy':'认识女性常见生殖结构', summary:en?'Overview of common female reproductive structures.':'用示意图认识盆腔中的结构及其作用。'},
+      {href:'#read/adult-anatomy-vulva-clitoris', image:'assets/anatomy/vulva-anatomy-labeled.jpg', meta:en?'Article':'科普文章', title:en?'Vulva and clitoris':'认识外阴与阴蒂', summary:en?'External structures and their functions.':'认识外阴各部分及阴蒂的位置与作用。'},
+      {href:'#read/p03', image:'assets/anatomy/menstrual-cycle-zh.png', meta:en?'Article':'科普文章', title:en?'First period':'第一次月经怎么办', summary:en?'What to know about the first period.':'知道初潮是可能发生的变化，并找到用品与帮助。'}
     ];
     const maleArticles = [
-      {href:'#read/adult-anatomy-internal-male', meta:en?'Article':'科普文章', title:en?'Male reproductive anatomy':'认识男性常见生殖结构', summary:en?'Overview of common male reproductive structures.':'结合剖面图认识睾丸、附睾、输精管及相关腺体。'},
-      {href:'#read/prior-body-penis', meta:en?'Article':'科普文章', title:en?'Penis basics':'认识阴茎', summary:en?'Basic structure and common questions.':'认识阴茎的基本结构与常见问题。'},
-      {href:'#read/adult-foreskin-care', meta:en?'Article':'科普文章', title:en?'Foreskin care':'包皮护理', summary:en?'Everyday care for the foreskin.':'了解日常清洁与何时需要关注。'}
+      {href:'#read/adult-anatomy-internal-male', image:'assets/anatomy/male-sagittal-1.jpg', meta:en?'Article':'科普文章', title:en?'Male reproductive anatomy':'认识男性常见生殖结构', summary:en?'Overview of common male reproductive structures.':'结合剖面图认识睾丸、附睾、输精管及相关腺体。'},
+      {href:'#read/prior-body-penis', image:'assets/anatomy/male-frontal-1.jpg', meta:en?'Article':'科普文章', title:en?'Penis basics':'认识阴茎', summary:en?'Basic structure and common questions.':'认识阴茎的基本结构与常见问题。'},
+      {href:'#read/adult-foreskin-care', image:'assets/anatomy/male-sketch.jpg', meta:en?'Article':'科普文章', title:en?'Foreskin care':'包皮护理', summary:en?'Everyday care for the foreskin.':'了解日常清洁与何时需要关注。'}
     ];
 
     featuredGroup(en?'Girl body':'女孩身体',en?'Girl topics':'女孩相关','#topic/body',femaleArticles,'article');
@@ -159,15 +159,21 @@
   ];
   function articleCard(entry) {
     const card=make('article','topic-entry');
-    if(entry.illustration?.url){
-      const image=make('img','topic-entry-image'); image.src=entry.illustration.url; image.alt=entry.illustration.alt; image.loading='lazy';
-      image.addEventListener('error',()=>{image.hidden=true;},{once:true});card.append(image);
-    }
+    const fallbackMap = {
+      body: 'assets/anatomy/female-body-front-organs.jpg',
+      sexuality: 'assets/anatomy/responsibility-infographic.jpg',
+      health: 'assets/home/pexels-5995033.jpg',
+      safety: 'assets/home/pexels-8035978.jpg',
+      relationships: 'assets/home/pexels-7267090.jpg'
+    };
+    const imgUrl = entry.illustration?.url || fallbackMap[entry.topic] || 'assets/home/pexels-7394448.jpg';
+    const image=make('img','topic-entry-image'); image.src=imgUrl; image.alt=entry.illustration?.alt || entry.title || ''; image.loading='lazy';
+    image.addEventListener('error',()=>{image.hidden=true;},{once:true});card.append(image);
     const text=make('div','topic-entry-copy');const eyebrow=make('p','topic-entry-type','文章');
     const title=make('h3','topic-entry-title');const link=make('a','',entry.title);link.href=`#read/${encodeURIComponent(entry.id)}`;
     link.addEventListener('click',()=>{window.ZHIXING_TOPIC_ORIGIN={hash:location.hash,articleId:entry.id,stage:window.AGE_STAGE.get()};});title.append(link);
     text.append(eyebrow,title,make('p','topic-entry-summary',entry.summary||entry.question||''));
-    if(entry.illustration?.url){
+    if(entry.illustration?.url && entry.illustration.sourceUrl){
       const credit=make('a','topic-entry-credit','图片来源与许可 ↗');credit.href=entry.illustration.sourceUrl;credit.target='_blank';credit.rel='noopener noreferrer';text.append(credit);
     }
     card.append(text);return card;

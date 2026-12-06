@@ -222,6 +222,7 @@
     },
     {
       id:'adult-vaginal-discharge',title:'阴道分泌物：正常变化与何时就医',question:'发现分泌物，是不是一定有感染？',summary:'了解分泌物的常见变化与需要咨询医生的信号。',
+      illustration:{url:'assets/anatomy/female-frontal-2.jpg',alt:'adult-vaginal-discharge 教育示意图',author:'本站教育示意图',sourceUrl:'',license:'教育用',licenseUrl:'',changes:'未修改'},
       sections:[
         {heading:'变化可能是正常的',body:'阴道分泌物有助于维持湿润和清洁。没有明显异味的透明或白色分泌物较常见；量和质地可能随月经周期变化。不能仅凭一项表现自行判断是否感染。'},
         {heading:'什么时候咨询医生',body:'如果气味、颜色或质地出现令你担心的变化，或伴随瘙痒、疼痛、排尿痛、盆腔痛或异常出血，可以到正规医疗机构咨询。医生会结合症状和必要检查判断原因。'},
@@ -230,6 +231,7 @@
     },
     {
       id:'adult-period-cycle-products',title:'月经周期与用品：从变化到准备',question:'月经周期和用品应该怎样理解？',summary:'了解周期差异、用品选择与需要帮助的情况。',
+      illustration:{url:'assets/anatomy/menstrual-cycle-zh.png',alt:'adult-period-cycle-products 教育示意图',author:'本站教育示意图',sourceUrl:'',license:'教育用',licenseUrl:'',changes:'未修改'},
       sections:[
         {heading:'周期不是固定日历',body:'月经周期从一次月经开始到下一次月经开始计算。周期长短和出血情况因人而异；排卵时间也有变化，不能仅靠日历判断一定不会怀孕。'},
         {heading:'选择适合自己的用品',body:'卫生巾、棉条、月经杯及经期内裤各有使用方法。根据个人舒适度、说明书和使用环境选择，按说明及时更换或清洁；不需要为了证明什么而选择某种产品。'},
@@ -238,6 +240,7 @@
     },
     {
       id:'adult-foreskin-care',title:'包皮：了解差异和日常护理',question:'包皮可以后退的程度不同，是不是都需要手术？',summary:'了解包皮的自然差异、避免强行牵拉，以及出现异常时的就医信号。',
+      illustration:{url:'assets/anatomy/male-sketch.jpg',alt:'adult-foreskin-care 教育示意图',author:'本站教育示意图',sourceUrl:'',license:'教育用',licenseUrl:'',changes:'未修改'},
       sections:[
         {heading:'发育有时间差异',body:'包皮覆盖阴茎头部。婴幼儿和儿童的包皮常不能完全后退，随着成长可能逐渐松开；不要强行牵拉仍然附着的包皮，以免造成疼痛和损伤。单凭不能后退不等于一定需要手术。'},
         {heading:'成年人的护理',body:'用温水温和清洗；可以无痛后退的包皮，清洗后应轻轻复位。避免香味强的肥皂或除臭产品刺激皮肤。如果出现疼痛、肿胀、排尿困难、分泌物或反复感染，向医生咨询。'},
@@ -246,6 +249,7 @@
     },
     {
       id:'adult-breast-development-diversity',title:'乳房、发育差异与常见误解',question:'乳房大小、身体外观能说明什么？',summary:'了解乳房基础结构、发育差异和外观不能证明性经历的原因。',
+      illustration:{url:'assets/anatomy/breast-anatomy.jpg',alt:'adult-breast-development-diversity 教育示意图',author:'本站教育示意图',sourceUrl:'',license:'教育用',licenseUrl:'',changes:'未修改'},
       sections:[
         {heading:'乳房的基本结构',body:'乳房含有脂肪、结缔组织和腺体等结构；腺体中的小叶可产生乳汁，乳管将乳汁引向乳头。不同人的大小、形状和左右对称程度存在差异。'},
         {heading:'身体发育的差异',body:'青春期变化开始的时间和过程各不相同。少数人可能有性发育差异，涉及染色体、激素或生殖器官等；具体情况需要专业评估，不能仅凭外观判断。'},
